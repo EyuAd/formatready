@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+db.sqlite3*
+private
+staticfiles
+__pycache__
+**/__pycache__
+qa
+*.log

@@ -1,0 +1,35 @@
+# Verification record
+
+Date: 15 October 2026. Local environment: Windows, Python 3.11, Django 5.2.18, SQLite. The app was opened and exercised in the Codex in-app browser.
+
+## Verified locally
+
+- **19 automated tests pass.** These cover the complete upload/inspect/heading-confirmation/format/payment/download flow and negative cases. `manage.py check` reports no issues; `makemigrations --check --dry-run` reports no missing migrations; static collection succeeds.
+- The fixture contains styled and unstyled headings, a table, embedded PNG, hyperlink, caption, equation, citation field, footnote, reference list and two source sections.
+- The output reopens with `python-docx`. Original text/table content, media bytes, note parts and equation content survive. Formatting rules and true Word TOC/PAGE fields are present. The original upload's SHA-256 is unchanged.
+- In the browser: sign-in → template rule view → sample upload → queue/inspection → four detected headings → cover details → formatting → actual structural preview → demo reference submission → pending state → separate staff approval with audit note → student order history → unlocked Word download.
+- The Word file actually downloaded through the browser has exactly the SHA-256 recorded for the processed DOCX; it reopens with one table, one image and three sections (the extra section is the new preliminary material).
+- Direct downloads are rejected before payment approval and for another user. A repeated transfer submission does not approve payment. Repeated approval does not duplicate the paid audit event.
+- Duplicate upload keys and queue claims, worker failure/retry, expiry, deletion during a worker attempt, CSRF, private guideline access, malicious archive paths/entities, dangerous external resources/fields, and tracked changes have automated coverage.
+- A simulated converter failure keeps the DOCX but sets PDF status to failed. In local mode, PDF/page rendering is unavailable and the UI discloses that fact.
+- Desktop (1440 × 1024), tablet (768 × 1024), and mobile (390 × 844) layouts were inspected. Mobile header crowding was fixed and re-captured; document width equals viewport width. Final browser console check found no application warnings/errors.
+
+Evidence: `qa/desktop-final.jpg`, `qa/mobile-final.jpg`, `qa/tablet.jpg`, `qa/review.jpg`, `qa/payment-pending.jpg`, `qa/admin-approved.jpg`, `qa/downloads.jpg`, and the comparison captures listed in `design-qa.md`. All evidence uses synthetic demonstration data. Local test accounts/database/documents are excluded from Git.
+
+## Implemented, but not successfully exercised on this machine
+
+- Networkless Docker processing, successful LibreOffice PDF conversion and Poppler page previews. Docker and LibreOffice were not installed here. Their invocation, limits, failure paths and deployment setup are included; the deployment acceptance test remains necessary.
+- PostgreSQL operation is configured, with migrations and a PostgreSQL GitHub Actions job. Local tests used SQLite. See the repository's Actions run for the separate PostgreSQL result.
+- Native Microsoft Word visual/pagination verification. Reopening and OOXML/content assertions pass, but they are not a substitute for opening representative output in the Word versions used by students.
+
+## Explicit limits
+
+- **No claim of refreshed TOC page numbers.** Word fields are real and marked for update. The app gives field-update instructions; `fields_updated` remains false. The converter exports the same DOCX; it does not secretly replace the downloadable DOCX with a re-saved file.
+- Without conversion, the structural preview omits image rendering, footnote layout and equation rendering, and does not simulate page pagination. These contents remain in the exported Word package.
+- Existing footers are preserved and receive a PAGE field when needed. Complex first/even/odd footer layouts, custom numbering, existing cover pages/contents and complicated section transitions still need human review.
+- The engine styles top-level body paragraphs. It retains table content and complex objects; it does not normalize every property of every text box, table cell, caption or equation. Explicit manual-review blocks protect tracked changes, content controls, embedded objects, imported HTML, signatures and unsafe external dependencies.
+- No official institution-specific templates are shipped. Administrators must supply and review actual guidelines.
+- Real payments require the operator's legitimate recipient instructions and independent verification. Demonstration orders never represent real money.
+- Email verification, password-reset email, automated refunds, bank callbacks and full manual editing are not included.
+
+These limits are deliberately visible in the app or operations documentation. They are not represented as verified production behavior.

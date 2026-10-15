@@ -1,0 +1,273 @@
+import hashlib
+import uuid
+from datetime import timedelta
+from pathlib import Path
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required, permission_required
+from django.contrib.auth.views import LoginView
+from django.db import transaction, IntegrityError
+from django.http import FileResponse, Http404, HttpResponse, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_POST
+from .forms import SignupForm, UploadForm, CoverForm, PaymentForm, ReviewForm
+from .models import AcademicTemplate, Order, PilotSettings, PaymentAudit
+from .services import rate_allowed, set_payment
+from .storage import private_path, erase_order
+
+def landing(request):
+    return render(request, 'landing.html')
+
+class SignIn(LoginView):
+    template_name = 'registration/login.html'
+    def post(self, request, *args, **kwargs):
+        if not rate_allowed(request, 'login', 20):
+            return render(request, 'message.html', {'heading':'Please wait a moment', 'detail':'Too many sign-in attempts. Try again in 10 minutes.'}, status=429)
+        return super().post(request, *args, **kwargs)
+
+def signup(request):
+    form = SignupForm(request.POST or None)
+    if request.method == 'POST':
+        if not rate_allowed(request, 'signup', 8):
+            return HttpResponse('Too many attempts. Try again in 10 minutes.', status=429)
+        if form.is_valid():
+            user = form.save(); login(request, user)
+            return redirect('new_order')
+    return render(request, 'registration/signup.html', {'form':form})
+
+def templates_list(request):
+    return render(request, 'templates.html', {'templates':AcademicTemplate.objects.filter(review_status='reviewed')})
+
+def template_detail(request, pk):
+    template = get_object_or_404(AcademicTemplate, pk=pk, review_status='reviewed')
+    return render(request, 'template_detail.html', {'template':template, 'rules':template.rules})
+
+@login_required
+def new_order(request):
+    form = UploadForm(request.POST or None, request.FILES or None, initial={'submission_key':uuid.uuid4()})
+    if request.method == 'POST' and form.is_valid():
+        # A browser double submission returns the existing order without another charge.
+        existing = Order.objects.filter(submission_key=form.cleaned_data['submission_key']).first()
+        if existing:
+            if existing.user_id != request.user.pk:
+                raise Http404
+            return redirect('order', pk=existing.pk)
+        if not rate_allowed(request, 'upload', 20):
+            form.add_error(None, 'Upload limit reached. Please try again in 10 minutes.')
+        elif Order.objects.filter(user=request.user, status__in=['queued','processing']).count() >= 3:
+            form.add_error(None, 'Please wait for one of your current documents to finish.')
+        else:
+            is_sample = request.POST.get('sample') == '1'
+            upload = form.cleaned_data.get('document')
+            sample = settings.BASE_DIR/'samples'/'formatready-demo.docx'
+            error = None
+            if not is_sample and not upload:
+                error = 'Choose a Word document to continue.'
+            elif not is_sample and (not upload.name.lower().endswith('.docx') or upload.size > settings.MAX_UPLOAD_BYTES or upload.size < 100):
+                error = 'Choose a valid .docx file up to 20 MB.'
+            elif is_sample and not sample.exists():
+                error = 'The sample document is not available yet.'
+            if error:
+                form.add_error('document', error)
+            else:
+                pilot = PilotSettings.current(); template = form.cleaned_data['template']
+                order_id = uuid.uuid4(); relative = f'{order_id}/original.docx'
+                target = private_path(relative); target.parent.mkdir(parents=True, exist_ok=True)
+                digest = hashlib.sha256(); total = 0
+                try:
+                    with target.open('xb') as output:
+                        chunks = [sample.read_bytes()] if is_sample else upload.chunks()
+                        for chunk in chunks:
+                            total += len(chunk)
+                            if total > settings.MAX_UPLOAD_BYTES:
+                                raise ValueError('File too large')
+                            digest.update(chunk); output.write(chunk)
+                    if target.read_bytes()[:4] != b'PK\x03\x04':
+                        raise ValueError('Not a DOCX archive')
+                    order = Order.objects.create(id=order_id, user=request.user, template=template,
+                        template_snapshot=template.snapshot(), submission_key=form.cleaned_data['submission_key'],
+                        original_name='formatready-demo.docx' if is_sample else Path(upload.name).name[:180],
+                        original_path=relative, original_sha256=digest.hexdigest(), price_etb=pilot.price_etb,
+                        is_demo=pilot.demo_mode or is_sample, expires_at=timezone.now()+timedelta(days=pilot.retention_days))
+                    return redirect('order', pk=order.pk)
+                except IntegrityError:
+                    target.unlink(missing_ok=True)
+                    existing = Order.objects.filter(submission_key=form.cleaned_data['submission_key'], user=request.user).first()
+                    if existing:
+                        return redirect('order', pk=existing.pk)
+                    raise
+                except ValueError:
+                    target.unlink(missing_ok=True)
+                    form.add_error('document', 'This is not a valid DOCX upload. Choose a Word document up to 20 MB.')
+    template = form.fields['template'].queryset.first()
+    selected = request.POST.get('template') or request.GET.get('template')
+    if selected and selected.isdigit():
+        template = form.fields['template'].queryset.filter(pk=selected).first() or template
+        if not form.is_bound:
+            form.initial['template'] = template
+    template_data = {str(t.pk): {'sample':t.is_sample, 'name':t.name, 'url':f'/templates/{t.pk}/'} for t in form.fields['template'].queryset}
+    return render(request, 'upload.html', {'form':form,'template':template,'template_data':template_data,'step':1})
+
+def owned(request, pk):
+    return get_object_or_404(Order, pk=pk, user=request.user)
+
+@login_required
+def documents(request):
+    return render(request, 'documents.html', {'orders':Order.objects.filter(user=request.user).exclude(status='deleted')[:100]})
+
+@login_required
+def order_detail(request, pk):
+    order = owned(request, pk)
+    if order.status == 'deleted' or order.expires_at <= timezone.now():
+        return render(request, 'message.html', {'heading':'This document is no longer available', 'detail':'It was deleted or reached the end of its retention period. You can upload a new copy.'}, status=410)
+    if order.status == 'headings':
+        return redirect('headings', pk=pk)
+    return render(request, 'order.html', {'order':order, 'step':3 if order.status == 'ready' else 2,
+        'payment_form':PaymentForm(), 'review_form':ReviewForm(), 'busy':order.status in ('queued','processing')})
+
+@login_required
+def headings(request, pk):
+    order = owned(request, pk)
+    if order.status != 'headings' or order.expires_at <= timezone.now():
+        return redirect('order', pk=pk)
+    form = CoverForm(request.POST or None, rules=order.template_snapshot['rules'], initial=order.cover_data)
+    rows = order.inspection.get('headings', [])
+    heading_map = {row['index']: str(row['level']) for row in rows}
+    if request.method == 'POST' and form.is_valid():
+        heading_map = {row['index']:request.POST.get('heading_' + row['index'], '') for row in rows}
+        if any(value not in ('0','1','2','3') for value in heading_map.values()):
+            form.add_error(None, 'Choose a valid level for each heading.')
+        elif not request.POST.get('confirm_headings'):
+            form.add_error(None, 'Confirm that you have reviewed the heading levels.')
+        else:
+            Order.objects.filter(pk=pk, user=request.user, status='headings').update(heading_map=heading_map,
+                cover_data=form.cleaned_data, phase='format', status='queued', error_code='', error_message='')
+            return redirect('order', pk=pk)
+    for row in rows:
+        row['selected'] = request.POST.get('heading_' + row['index'], str(row['level']))
+    return render(request, 'headings.html', {'order':order,'form':form,'headings':rows,'step':2})
+
+@login_required
+def order_status(request, pk):
+    order = owned(request, pk)
+    return JsonResponse({'status':order.status, 'payment':order.payment_status})
+
+@login_required
+@require_POST
+def retry(request, pk):
+    order = owned(request, pk)
+    if order.status == 'failed' and order.expires_at > timezone.now() and rate_allowed(request,'retry',10):
+        Order.objects.filter(pk=pk, status='failed').update(status='queued', lease_token=None, error_message='', error_code='')
+        messages.success(request, 'Your document has been queued again.')
+    return redirect('order', pk=pk)
+
+@login_required
+@require_POST
+def request_review(request, pk):
+    order = owned(request, pk); form = ReviewForm(request.POST)
+    if order.status != 'deleted' and order.expires_at > timezone.now() and form.is_valid():
+        Order.objects.filter(pk=pk).update(review_requested=True, review_note=form.cleaned_data['note'])
+        messages.success(request, 'Your review request is saved. An administrator will check it.')
+    else:
+        messages.error(request, 'Enter a review note of up to 500 characters.')
+    return redirect('order', pk=pk)
+
+@login_required
+def payment(request, pk):
+    order = owned(request, pk); pilot = PilotSettings.current(); form = PaymentForm(request.POST or None)
+    if order.status != 'ready' or order.expires_at <= timezone.now():
+        return redirect('order', pk=pk)
+    if request.method == 'POST' and form.is_valid():
+        if not (order.is_demo or pilot.payments_enabled):
+            form.add_error(None, 'Payment submissions are not available yet. Please check again later.')
+        else:
+            with transaction.atomic():
+                current = Order.objects.select_for_update().get(pk=pk, user=request.user)
+                if current.payment_status in ('unpaid','rejected'):
+                    previous = current.payment_status
+                    current.transfer_reference = form.cleaned_data['transfer_reference']; current.payment_status='pending'
+                    current.save(update_fields=['transfer_reference','payment_status','updated_at'])
+                    PaymentAudit.objects.create(order=current, actor=request.user, previous_status=previous, new_status='pending', note='Student submitted a transfer reference; not verified.')
+            messages.success(request, 'Reference received. Downloads remain locked until an administrator verifies it.')
+            return redirect('payment', pk=pk)
+    return render(request, 'payment.html', {'order':order,'form':form,'step':4})
+
+@login_required
+def download(request, pk, kind):
+    order = owned(request, pk)
+    if order.status == 'deleted' or order.expires_at <= timezone.now():
+        raise Http404
+    allowed = {'original':(order.original_path, order.original_name, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}
+    if order.status == 'ready' and order.payment_status == 'paid':
+        directory = order.result.get('directory','')
+        allowed['docx'] = (directory+'/formatted.docx', 'FormatReady-'+order.reference+'.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+        if order.result.get('pdf_status') == 'available':
+            allowed['pdf'] = (directory+'/formatted.pdf','FormatReady-'+order.reference+'.pdf','application/pdf')
+        if kind == 'report':
+            return JsonResponse({k:v for k,v in order.result.items() if k not in ('directory','preview','pages')}, json_dumps_params={'ensure_ascii':False})
+    if kind not in allowed:
+        return HttpResponse('This download is not available. Payment must be independently verified.', status=403)
+    relative, filename, content_type = allowed[kind]
+    path = private_path(relative)
+    if not path.is_file():
+        raise Http404
+    return FileResponse(path.open('rb'), as_attachment=True, filename=filename, content_type=content_type)
+
+@login_required
+def preview_page(request, pk, index):
+    order = owned(request, pk)
+    pages = order.result.get('pages', [])
+    if order.status != 'ready' or order.expires_at <= timezone.now() or not 0 <= index < len(pages):
+        raise Http404
+    filename = pages[index]
+    if not filename.startswith('page-') or '/' in filename or '\\' in filename:
+        raise Http404
+    path = private_path(order.result['directory'] + '/' + filename)
+    if not path.is_file():
+        raise Http404
+    return FileResponse(path.open('rb'), content_type='image/png')
+
+@login_required
+def delete_document(request, pk):
+    order = owned(request, pk)
+    if request.method == 'POST' and request.POST.get('confirm') == 'yes':
+        erase_order(order)
+        messages.success(request, 'Your original, formatted files, cover details and previews have been deleted.')
+        return redirect('documents')
+    return render(request, 'delete.html', {'order':order})
+
+@permission_required('core.view_order', raise_exception=True)
+def staff_dashboard(request):
+    return render(request, 'staff.html', {'orders':Order.objects.exclude(status='deleted')[:100],
+        'pending':Order.objects.filter(payment_status='pending').count(),
+        'failures':Order.objects.filter(status='failed').count(),
+        'reviews':Order.objects.filter(review_requested=True).count()})
+
+@permission_required('core.change_order', raise_exception=True)
+def verify_payment(request, pk):
+    order = get_object_or_404(Order, pk=pk)
+    if request.method == 'POST':
+        try:
+            if request.POST.get('independent_check') != 'yes':
+                raise ValueError('Confirm you independently checked the transfer, or that this is a demonstration approval.')
+            set_payment(pk, request.user, request.POST.get('decision'), request.POST.get('note',''))
+            messages.success(request, 'Payment decision recorded in the audit log.')
+            return redirect('staff_dashboard')
+        except ValueError as exc:
+            messages.error(request, str(exc))
+    return render(request, 'verify.html', {'order':order})
+
+def privacy(request):
+    return render(request, 'privacy.html')
+
+@permission_required('core.view_academictemplate', raise_exception=True)
+def guideline_download(request, pk):
+    template = get_object_or_404(AcademicTemplate,pk=pk)
+    if not template.source_guideline:
+        raise Http404
+    path=private_path(template.source_guideline.name)
+    if not path.is_file():
+        raise Http404
+    return FileResponse(path.open('rb'),as_attachment=True,filename=f'template-{pk}-source-guideline',content_type='application/octet-stream')
