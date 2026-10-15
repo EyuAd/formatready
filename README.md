@@ -52,6 +52,8 @@ To test the manual-payment gate, submit a demonstration reference. Sign in with 
 
 ## PostgreSQL
 
+For Vercel, see the [deployment assessment and migration plan](docs/vercel.md). Vercel supports Django, but the current local-file storage and Docker worker need adaptation before the complete workflow can run there.
+
 Set a unique `POSTGRES_PASSWORD` in `.env`, then:
 
 ```sh
