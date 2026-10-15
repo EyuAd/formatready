@@ -5,6 +5,7 @@ Date: 15 October 2026. Local environment: Windows, Python 3.11, Django 5.2.18, S
 ## Verified locally
 
 - **19 automated tests pass.** These cover the complete upload/inspect/heading-confirmation/format/payment/download flow and negative cases. `manage.py check` reports no issues; `makemigrations --check --dry-run` reports no missing migrations; static collection succeeds.
+- **PostgreSQL CI also passed:** [GitHub Actions run 38789619733](https://github.com/EyuAd/formatready/actions/runs/38789619733), using PostgreSQL 16 and Python 3.12 for commit `88735c56c3518050fffadf61beb85d9c917bb6bb`. This includes checks, migration consistency, the test suite and static collection. Subsequent changes only update this record and screenshot evidence.
 - The fixture contains styled and unstyled headings, a table, embedded PNG, hyperlink, caption, equation, citation field, footnote, reference list and two source sections.
 - The output reopens with `python-docx`. Original text/table content, media bytes, note parts and equation content survive. Formatting rules and true Word TOC/PAGE fields are present. The original upload's SHA-256 is unchanged.
 - In the browser: sign-in → template rule view → sample upload → queue/inspection → four detected headings → cover details → formatting → actual structural preview → demo reference submission → pending state → separate staff approval with audit note → student order history → unlocked Word download.
@@ -19,7 +20,6 @@ Evidence: `qa/desktop-final.jpg`, `qa/mobile-final.jpg`, `qa/tablet.jpg`, `qa/re
 ## Implemented, but not successfully exercised on this machine
 
 - Networkless Docker processing, successful LibreOffice PDF conversion and Poppler page previews. Docker and LibreOffice were not installed here. Their invocation, limits, failure paths and deployment setup are included; the deployment acceptance test remains necessary.
-- PostgreSQL operation is configured, with migrations and a PostgreSQL GitHub Actions job. Local tests used SQLite. See the repository's Actions run for the separate PostgreSQL result.
 - Native Microsoft Word visual/pagination verification. Reopening and OOXML/content assertions pass, but they are not a substitute for opening representative output in the Word versions used by students.
 
 ## Explicit limits
