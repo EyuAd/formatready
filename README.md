@@ -1,5 +1,7 @@
 # FormatReady
 
+Live demonstration: [formatready.vercel.app](https://formatready.vercel.app). Payments remain in demonstration mode.
+
 A small Django MVP for formatting academic Word documents while preserving the student's writing. The interface follows the selected white, navy and blue design, with a guided upload → headings → review → payment → download workflow.
 
 **This is a pilot application, not a claim of university compliance.** The seeded template is explicitly marked **“Sample template — not university approved.”** No university-specific rules or payment account details are invented.

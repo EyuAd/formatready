@@ -19,6 +19,12 @@ Evidence: `qa/desktop-final.jpg`, `qa/mobile-final.jpg`, `qa/tablet.jpg`, `qa/re
 
 ## Verified on Vercel
 
+Production URL: https://formatready.vercel.app. Application release: `b5fa4998adcde180f5a29cbb7b6451f2bbb641ad`; [PostgreSQL/Python 3.12 CI passed](https://github.com/EyuAd/formatready/actions/runs/38859515765), including all 25 Django tests and both Node grant tests.
+
+- The production acceptance test passed signup, queue inspection, heading confirmation, actual formatting, PNG preview, unpaid/anonymous download guards, administrator login, synthetic payment submission and approval, signed DOCX/PDF delivery, and deletion. No money was transferred.
+- Downloaded production outputs were 40,245-byte DOCX and 52,763-byte PDF with valid file signatures. Deletion made the original download return 404.
+- The public homepage was inspected in the browser; evidence is `qa/live-homepage.png`.
+
 - Preview upload, private queue delivery, isolated inspection, heading confirmation, formatting and PDF page preview passed against the hosted application.
 - A 5,333,629-byte synthetic DOCX uploaded directly to private Blob in the browser, exceeding the Function request-body limit. Finalization created the owned document successfully.
 - The isolated cloud processor produced an actual DOCX, PDF and five page images with outbound networking denied. Its outputs were cleaned up after the standalone processor check.

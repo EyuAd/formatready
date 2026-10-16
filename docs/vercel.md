@@ -2,6 +2,8 @@
 
 FormatReady runs native Django on Vercel, with Neon PostgreSQL, private Vercel Blob, Vercel Queues and isolated Vercel Sandbox processing. The small Node function in `api/files.mjs` issues scoped Blob URLs through Vercel's signing SDK. Django static assets are collected automatically during builds.
 
+Public application: https://formatready.vercel.app. The connected GitHub repository is `EyuAd/formatready`; pushes to `codex/formatready-mvp` deploy production. Team and deployment-specific aliases remain protected.
+
 ## Environments
 
 The `formatready` project belongs to `eyu-builds`. Preview/development and production have separate databases, private Blob stores and signing secrets. Both Neon databases use the Free plan; Vercel remains on Hobby. No plan upgrade or real-payment integration was enabled. Usage remains subject to provider allowances.
