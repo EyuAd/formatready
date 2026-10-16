@@ -1,0 +1,11 @@
+.venv
+.env*
+!.env.example
+private
+db.sqlite3*
+qa
+.agents
+node_modules
+__pycache__
+.git
+skills-lock.json

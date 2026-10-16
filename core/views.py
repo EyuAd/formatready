@@ -1,4 +1,6 @@
 import hashlib
+import io
+import hmac
 import uuid
 from datetime import timedelta
 from pathlib import Path
@@ -14,8 +16,8 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 from .forms import SignupForm, UploadForm, CoverForm, PaymentForm, ReviewForm
 from .models import AcademicTemplate, Order, PilotSettings, PaymentAudit
-from .services import rate_allowed, set_payment
-from .storage import private_path, erase_order
+from .services import rate_allowed, set_payment, dispatch_order
+from .storage import private_path, erase_order, read_private, write_private, delete_prefix, file_capability
 
 def landing(request):
     return render(request, 'landing.html')
@@ -74,32 +76,33 @@ def new_order(request):
             else:
                 pilot = PilotSettings.current(); template = form.cleaned_data['template']
                 order_id = uuid.uuid4(); relative = f'{order_id}/original.docx'
-                target = private_path(relative); target.parent.mkdir(parents=True, exist_ok=True)
                 digest = hashlib.sha256(); total = 0
                 try:
-                    with target.open('xb') as output:
-                        chunks = [sample.read_bytes()] if is_sample else upload.chunks()
-                        for chunk in chunks:
-                            total += len(chunk)
-                            if total > settings.MAX_UPLOAD_BYTES:
-                                raise ValueError('File too large')
-                            digest.update(chunk); output.write(chunk)
-                    if target.read_bytes()[:4] != b'PK\x03\x04':
+                    content = bytearray()
+                    chunks = [sample.read_bytes()] if is_sample else upload.chunks()
+                    for chunk in chunks:
+                        total += len(chunk)
+                        if total > settings.MAX_UPLOAD_BYTES:
+                            raise ValueError('File too large')
+                        digest.update(chunk); content.extend(chunk)
+                    if content[:4] != b'PK\x03\x04':
                         raise ValueError('Not a DOCX archive')
+                    write_private(relative, bytes(content), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
                     order = Order.objects.create(id=order_id, user=request.user, template=template,
                         template_snapshot=template.snapshot(), submission_key=form.cleaned_data['submission_key'],
                         original_name='formatready-demo.docx' if is_sample else Path(upload.name).name[:180],
                         original_path=relative, original_sha256=digest.hexdigest(), price_etb=pilot.price_etb,
                         is_demo=pilot.demo_mode or is_sample, expires_at=timezone.now()+timedelta(days=pilot.retention_days))
+                    dispatch_order(order.pk)
                     return redirect('order', pk=order.pk)
                 except IntegrityError:
-                    target.unlink(missing_ok=True)
+                    delete_prefix(str(order_id) + '/')
                     existing = Order.objects.filter(submission_key=form.cleaned_data['submission_key'], user=request.user).first()
                     if existing:
                         return redirect('order', pk=existing.pk)
                     raise
                 except ValueError:
-                    target.unlink(missing_ok=True)
+                    delete_prefix(str(order_id) + '/')
                     form.add_error('document', 'This is not a valid DOCX upload. Choose a Word document up to 20 MB.')
     template = form.fields['template'].queryset.first()
     selected = request.POST.get('template') or request.GET.get('template')
@@ -108,7 +111,7 @@ def new_order(request):
         if not form.is_bound:
             form.initial['template'] = template
     template_data = {str(t.pk): {'sample':t.is_sample, 'name':t.name, 'url':f'/templates/{t.pk}/'} for t in form.fields['template'].queryset}
-    return render(request, 'upload.html', {'form':form,'template':template,'template_data':template_data,'step':1})
+    return render(request, 'upload.html', {'form':form,'template':template,'template_data':template_data,'step':1,'direct_upload':settings.USE_BLOB})
 
 def owned(request, pk):
     return get_object_or_404(Order, pk=pk, user=request.user)
@@ -144,6 +147,7 @@ def headings(request, pk):
         else:
             Order.objects.filter(pk=pk, user=request.user, status='headings').update(heading_map=heading_map,
                 cover_data=form.cleaned_data, phase='format', status='queued', error_code='', error_message='')
+            dispatch_order(pk)
             return redirect('order', pk=pk)
     for row in rows:
         row['selected'] = request.POST.get('heading_' + row['index'], str(row['level']))
@@ -160,6 +164,7 @@ def retry(request, pk):
     order = owned(request, pk)
     if order.status == 'failed' and order.expires_at > timezone.now() and rate_allowed(request,'retry',10):
         Order.objects.filter(pk=pk, status='failed').update(status='queued', lease_token=None, error_message='', error_code='')
+        dispatch_order(pk)
         messages.success(request, 'Your document has been queued again.')
     return redirect('order', pk=pk)
 
@@ -210,10 +215,9 @@ def download(request, pk, kind):
     if kind not in allowed:
         return HttpResponse('This download is not available. Payment must be independently verified.', status=403)
     relative, filename, content_type = allowed[kind]
-    path = private_path(relative)
-    if not path.is_file():
-        raise Http404
-    return FileResponse(path.open('rb'), as_attachment=True, filename=filename, content_type=content_type)
+    if settings.USE_BLOB:
+        return redirect('/api/files?cap=' + file_capability(relative, 'get', seconds=min(60, max(1, int((order.expires_at-timezone.now()).total_seconds())))))
+    return private_response(relative, filename, content_type, attachment=True)
 
 @login_required
 def preview_page(request, pk, index):
@@ -224,10 +228,7 @@ def preview_page(request, pk, index):
     filename = pages[index]
     if not filename.startswith('page-') or '/' in filename or '\\' in filename:
         raise Http404
-    path = private_path(order.result['directory'] + '/' + filename)
-    if not path.is_file():
-        raise Http404
-    return FileResponse(path.open('rb'), content_type='image/png')
+    return private_response(order.result['directory'] + '/' + filename, filename, 'image/png')
 
 @login_required
 def delete_document(request, pk):
@@ -267,7 +268,21 @@ def guideline_download(request, pk):
     template = get_object_or_404(AcademicTemplate,pk=pk)
     if not template.source_guideline:
         raise Http404
-    path=private_path(template.source_guideline.name)
-    if not path.is_file():
+    if settings.USE_BLOB:
+        return redirect('/api/files?cap=' + file_capability(template.source_guideline.name, 'get'))
+    return private_response(template.source_guideline.name, f'template-{pk}-source-guideline', 'application/octet-stream', attachment=True)
+
+def private_response(relative, filename, content_type, attachment=False):
+    try:
+        data = read_private(relative)
+    except FileNotFoundError:
         raise Http404
-    return FileResponse(path.open('rb'),as_attachment=True,filename=f'template-{pk}-source-guideline',content_type='application/octet-stream')
+    return FileResponse(io.BytesIO(data), as_attachment=attachment, filename=filename, content_type=content_type)
+
+def retention(request):
+    from django.core.management import call_command
+    expected = 'Bearer ' + settings.CRON_SECRET
+    if not settings.CRON_SECRET or not hmac.compare_digest(request.headers.get('Authorization', ''), expected):
+        return HttpResponse(status=403)
+    call_command('purge_documents', stdout=io.StringIO())
+    return JsonResponse({'ok': True})

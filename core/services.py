@@ -1,5 +1,6 @@
 import hashlib
 import json
+import logging
 import os
 import shutil
 import subprocess
@@ -43,18 +44,24 @@ def set_payment(order_id, actor, status, note):
         PaymentAudit.objects.create(order=order, actor=actor, previous_status=previous, new_status=status, note=note[:240])
         return order
 
-def claim_job():
+def claim_job(order_id=None, phase=None):
     now = timezone.now()
     Order.objects.filter(status='processing', started_at__lt=now-timedelta(seconds=settings.JOB_TIMEOUT + 90)).update(
         status='failed', lease_token=None, error_code='worker_interrupted', error_message='Processing was interrupted. Please retry.')
     # Compare-and-swap works on SQLite and PostgreSQL and prevents double claims.
-    for order_id in Order.objects.filter(status='queued', expires_at__gt=now).order_by('created_at').values_list('pk', flat=True)[:10]:
+    queued = Order.objects.filter(status='queued', expires_at__gt=now)
+    if order_id is not None:
+        queued = queued.filter(pk=order_id, phase=phase)
+    for order_id in queued.order_by('created_at').values_list('pk', flat=True)[:10]:
         token = uuid.uuid4()
         if Order.objects.filter(pk=order_id, status='queued').update(status='processing', lease_token=token, started_at=now):
             return Order.objects.get(pk=order_id)
     return None
 
 def process_order(order):
+    if settings.DOCUMENT_SANDBOX == 'vercel':
+        from .cloud_jobs import process_cloud_order
+        return process_cloud_order(order)
     token = order.lease_token
     work = private_path(f'{order.id}/work-{token}')
     response = None
@@ -108,3 +115,20 @@ def process_order(order):
                 subprocess.run(['docker','rm','-f',container_name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
             except (OSError, subprocess.SubprocessError):
                 pass
+
+def dispatch_order(order_id):
+    if not settings.USE_VERCEL_QUEUE:
+        return
+    def publish():
+        from vercel.queue.sync import QueueClient
+        order = Order.objects.get(pk=order_id)
+        try:
+            message_id = QueueClient(region='fra1').send('formatready-documents', {'order_id': str(order.pk), 'phase': order.phase},
+                 idempotency_key=f'{order.pk}-{order.phase}-{order.attempt}', retention=86400)
+            logging.getLogger(__name__).warning('Queued %s %s: %s', order.reference, order.phase, message_id)
+        except Exception as exc:
+            logging.getLogger(__name__).error('Queue publish failed: %s', type(exc).__name__)
+            Order.objects.filter(pk=order.pk, status='queued').update(status='failed',
+                error_code='queue_unavailable', error_message='The processing queue is temporarily unavailable. Please retry.',
+                attempt=order.attempt + 1)
+    transaction.on_commit(publish)

@@ -24,10 +24,39 @@ if (fileInput && dropzone) {
     if (event.dataTransfer.files.length === 1) {fileInput.files = event.dataTransfer.files;showFile();}
     else {error.classList.remove('hidden');error.textContent='Please choose one document at a time.';}
   });
-  form.addEventListener('submit', event => {
-    if (event.submitter?.name === 'sample') return;
+  let pendingIntent = null;
+  fileInput.addEventListener('change', () => {pendingIntent = null;});
+  form.addEventListener('submit', async event => {
+    if (event.submitter?.name === 'sample') {fileInput.disabled = true; return;}
     if (!fileInput.files.length) {event.preventDefault();error.classList.remove('hidden');error.textContent='Choose a document first.';return;}
     button.disabled=true;button.textContent='Uploading your document…';
+    if (!form.dataset.directUpload) return;
+    event.preventDefault();
+    const csrf = form.querySelector('[name=csrfmiddlewaretoken]').value;
+    const file = fileInput.files[0];
+    const post = async (url, data) => {
+      const response = await fetch(url, {method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json','X-CSRFToken':csrf}, body:JSON.stringify(data)});
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'The upload could not finish. Please try again.');
+      return result;
+    };
+    try {
+      if (!pendingIntent) {
+        const prepared = await post('/uploads/prepare/', {name:file.name, size:file.size, template:form.template.value, submission_key:form.submission_key.value});
+        if (prepared.redirect) {location.assign(prepared.redirect);return;}
+        const access = await post('/api/files', {capability:prepared.capability});
+        const uploaded = await fetch(access.url, {method:'PUT', headers:{'Content-Type':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}, body:file});
+        if (!uploaded.ok && uploaded.status !== 409) throw new Error('Upload interrupted. Please try again.');
+        pendingIntent = prepared.intent;
+      }
+      button.textContent = 'Checking your document…';
+      const finished = await post('/uploads/finish/', {intent:pendingIntent});
+      location.assign(finished.redirect);
+    } catch (failure) {
+      error.textContent = failure.message || 'Connection interrupted. Please try again.';
+      error.classList.remove('hidden');
+      button.disabled = false; button.textContent = 'Try upload again';
+    }
   });
   const templates = JSON.parse(document.getElementById('template-data').textContent);
   document.getElementById('id_template').addEventListener('change', event => {

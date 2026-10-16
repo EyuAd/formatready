@@ -104,3 +104,17 @@ class AccessAttempt(models.Model):
     key = models.CharField(max_length=64, unique=True)
     count = models.PositiveIntegerField(default=0)
     window_start = models.DateTimeField()
+
+class UploadIntent(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    template = models.ForeignKey(AcademicTemplate, on_delete=models.PROTECT)
+    submission_key = models.UUIDField(unique=True)
+    original_name = models.CharField(max_length=180)
+    size = models.PositiveIntegerField()
+    expires_at = models.DateTimeField()
+    order = models.OneToOneField(Order, null=True, blank=True, on_delete=models.SET_NULL)
+
+    @property
+    def pathname(self):
+        return f'pending/{self.id}/original.docx'

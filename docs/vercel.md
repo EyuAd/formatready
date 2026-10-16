@@ -1,43 +1,44 @@
-# Vercel deployment assessment
+# Vercel operation
 
-Status: feasible with application changes; **not deployed or Vercel-tested**. This assessment does not turn the existing repository into a working Vercel deployment.
+FormatReady runs native Django on Vercel, with Neon PostgreSQL, private Vercel Blob, Vercel Queues and isolated Vercel Sandbox processing. The small Node function in `api/files.mjs` issues scoped Blob URLs through Vercel's signing SDK. Django static assets are collected automatically during builds.
 
-## Proposed deployment
+## Environments
 
-| Component | Proposed home | Work still required |
-| --- | --- | --- |
-| Django pages, accounts, admin and order API | Vercel Python/Django | Production settings, trusted proxy handling, environment configuration and deployment checks |
-| Accounts, orders, job leases and audit records | Managed PostgreSQL | Provision database, preserve provider TLS options in `DATABASE_URL`, configure connection limits and run migrations separately from builds |
-| Original documents, results, previews and source guidelines | Private object storage | Replace local-path storage with an object-storage adapter throughout uploads, worker, downloads and deletion |
-| Formatting and LibreOffice conversion | Isolated processing runtime | Adapt the runner for Vercel Sandbox with durable job dispatch, or retain the existing Docker worker on a separate host |
-| Retention cleanup | Scheduled job | Delete private objects and metadata safely; verify deletion races and expired access |
+The `formatready` project belongs to `eyu-builds`. Preview/development and production have separate databases, private Blob stores and signing secrets. Both Neon databases use the Free plan; Vercel remains on Hobby. No plan upgrade or real-payment integration was enabled. Usage remains subject to provider allowances.
 
-Vercel supports Django directly, including WSGI entrypoints and automatic static collection. This app already exposes `config.wsgi:application` and defines `STATIC_ROOT`. The UI does not need to be rewritten in Next.js. See [Vercel's Django guide](https://vercel.com/docs/frameworks/full-stack/django).
+Required variables:
 
-Vercel now documents [Daemons for background workers](https://vercel.com/backends) and [isolated Sandboxes](https://vercel.com/docs/sandbox). An all-Vercel compute arrangement is a candidate, subject to account availability, pricing and a verified processing implementation. These services are not configured in this repository. The current `docker run` launcher assumes a local Docker daemon and a shared private directory; importing the repository will not migrate it automatically.
+- Provider-managed: `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `BLOB_READ_WRITE_TOKEN`.
+- Secret: `SECRET_KEY`, `BLOB_BRIDGE_SECRET`, `CRON_SECRET`.
+- Config: `DEBUG=0`, `PRIVATE_STORAGE=blob`, `DOCUMENT_SANDBOX=vercel`, `JOB_QUEUE=vercel`, `SANDBOX_SNAPSHOT_ID`.
 
-## Uploads and downloads
+Local `.env*`, `.vercel/`, private documents and provider skill files are excluded from Git and deployment uploads. Never print or commit credential files. System deployment hostnames are allowed automatically; add any custom domain through `ALLOWED_HOSTS`.
 
-The app accepts documents up to 20 MB. Vercel Functions currently impose a [4.5 MB request and response payload limit](https://vercel.com/docs/functions/limitations). Upload bytes must therefore go directly from the authenticated browser to private object storage through short-lived, restricted authorization. The web app should verify the uploaded object's ownership, key, size and completion before queueing it. Client-supplied paths or completion claims must not authorize another user's document.
+## File and job lifecycle
 
-[Vercel Blob private storage](https://vercel.com/docs/vercel-blob/private-storage) and [direct client uploads](https://vercel.com/docs/vercel-blob/client-upload) are possible building blocks. An S3-compatible private store with scoped signed operations is another implementation option. Select and test one provider before writing the adapter.
+1. An authenticated, CSRF-protected request creates an expiring upload intent for one owner, template, filename and size.
+2. A five-minute grant permits one exact private pending-object path, DOCX content type and declared size, up to 20 MB. Bytes go directly to Blob, avoiding the Function payload limit.
+3. Finalization verifies the stored bytes, snapshots the template/price, copies the original into a server-only path and records its SHA-256. Repeated finalization returns the same order.
+4. A private queue subscriber claims the order with a database lease. It creates a disposable Sandbox with outbound networking denied, one vCPU and a bounded lifetime. Only processor code, this document and its formatting instructions enter the VM; database and Blob credentials never do.
+5. DOCX, PDF and page images are stored privately. Lease checks before and after upload prevent a deleted order from becoming ready again. Failed or abandoned attempt outputs are removed.
+6. Downloads require ownership, an unexpired order and, for formatted exports, verified payment. Download grants last at most 60 seconds. Holders can use a grant during that short window; no permanent public file URLs are issued.
 
-Downloads must keep the existing ownership, expiry and verified-payment checks. Their delivery path must also handle files larger than 4.5 MB, for example a provider-supported short-lived authorized download or a separately verified streaming route. Never make student files public to work around delivery limits.
+The dependency-only Sandbox snapshot contains LibreOffice, Poppler, Liberation/DejaVu fonts, lxml and python-docx. Rebuild with `scripts/build_sandbox.py` after dependency updates and before its one-year expiry, then change the snapshot ID in both environments. Processor code is uploaded per job, so application changes do not require a new dependency snapshot.
 
-Vercel Functions provide a [read-only application filesystem with temporary scratch space](https://vercel.com/docs/functions/runtimes). SQLite, `private/`, and local work folders cannot be the durable source of truth for a scaled deployment. `/tmp` is suitable only for disposable per-job scratch files.
+## Releases and administration
 
-## Migration sequence
+Vercel uses Python 3.12 and Node 24. Keep `pyproject.toml` dependencies aligned with `requirements.txt`. The private queue subscriber is declared in `[[tool.vercel.subscribers]]`.
 
-1. Connect the Vercel account and inspect the available team, project, plan and runtime capabilities. Select storage, database and processing services with their costs visible before provisioning paid resources.
-2. Add private object storage, authenticated direct uploads, authorized download delivery and object deletion. Preserve the existing local backend for development.
-3. Adapt worker input/output staging to the same storage. For Vercel Sandbox, preserve credential isolation, network restrictions during document parsing, resource limits, timeout cleanup and job leases. Install and test LibreOffice, Poppler and the required fonts in the isolated runtime. Do not launch untrusted conversion inside the web process.
-4. Configure `DEBUG=0`, a unique `SECRET_KEY`, exact allowed hosts and CSRF origins, TLS PostgreSQL connections, and trusted HTTPS proxy handling. Keep preview and production databases/storage separate. Preserve the production sandbox requirement when adding the new runner.
-5. Configure durable job execution and retention cleanup; verify interruption recovery. Run database migrations once as a release operation, not during each request or parallel preview build.
-6. Deploy a preview and test registration, a document larger than 4.5 MB, rich-content preservation, preview pages, DOCX/PDF downloads, payment gating, cross-user denial, retries and deletion. Check successful LibreOffice conversion in the hosted environment.
-7. Promote the verified deployment. Keep payment demonstration mode enabled until actual payment instructions and operations are configured.
+Run migrations using `DATABASE_URL_UNPOOLED` before deploying. Builds intentionally do not migrate databases. `python manage.py seed_demo` preserves existing pilot settings and creates the clearly labeled sample template when missing.
 
-## Connection and verification status
+Use `vercel deploy --target preview --scope eyu-builds` explicitly for previews. After acceptance checks, use `vercel deploy --prod --scope eyu-builds`. Access protected previews through the CLI or project-scoped OIDC test access; keep deployment protection enabled.
 
-At the time of this assessment, the Vercel integration is available but has not been confirmed installed and connected. No Vercel project, paid resource, database or storage bucket has been created for this app, and no public deployment URL has been verified.
+`scripts/configure_vercel.py` sends generated secrets through stdin and keeps ignored local copies. `scripts/initialize_production.py` creates the first administrator only when its username is absent; run that bootstrap only with the owner's explicit authorization. The login is saved in `.env.admin.local`, never in Git.
 
-The existing local and PostgreSQL CI results remain applicable to the existing app only. They do not validate the proposed storage or processing migration. `.vercel/` and local environment files are excluded from Git; set deployment secrets through the hosting provider, never in committed source.
+## Retention and limits
+
+Access expires immediately at the recorded expiry time. Hobby Cron calls `/internal/retention/` daily at 03:00 UTC with `CRON_SECRET`. Physical cleanup of expired documents and abandoned intents may lag expiry by up to a day. User-requested deletion removes live objects immediately. Provider backups have separate retention policies.
+
+Queue messages contain only order ID and phase. Logs record references, message IDs and error classes, not document content or signed URLs. Review failures in `/staff/` and Vercel logs. Interrupted jobs can be retried; duplicate deliveries cannot acquire an existing lease.
+
+Keep demonstration-payment mode enabled until legitimate payment instructions and operator procedures are configured. Word TOC fields need a final update in Word. Word and LibreOffice pagination can differ. Administrator source-guideline uploads use the regular form and must stay below the Function request limit; student documents use direct uploads.

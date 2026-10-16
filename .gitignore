@@ -11,3 +11,7 @@ staticfiles/
 *.log
 .pytest_cache/
 qa/browser-*.png
+
+.agents/
+skills-lock.json
+node_modules/

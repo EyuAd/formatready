@@ -9,7 +9,7 @@ A small Django MVP for formatting academic Word documents while preserving the s
 - Responsive server-rendered pages, self-hosted Inter and Bootstrap Icons, and lightweight JavaScript.
 - Account creation and sign-in, per-user order history, private uploads, authorized downloads and deletion.
 - Configurable template rules, required cover fields, version snapshots, and Django administration for source guidelines, review and disabling.
-- DOCX package validation, heading suggestions/confirmation, a separate persistent database-backed worker, retryable jobs, and stale-job recovery.
+- DOCX package validation, heading suggestions/confirmation, durable Vercel Queues (or a local database-backed worker), retryable jobs, and stale-job recovery.
 - Original-package formatting with lxml: page size/margins, body fonts and spacing, indentation/alignment, heading levels 1–3, cover details, Word TOC fields, section breaks, preliminary/main numbering, and reference-list layout.
 - Existing tables, images, hyperlinks, citations, footnotes, equations, captions and other untouched parts remain in the package. The original upload is never edited.
 - A structural preview derived from the actual saved DOCX. When isolated LibreOffice conversion is available, page images come from the same PDF offered for download and that PDF comes from the offered DOCX.
@@ -48,11 +48,11 @@ Open <http://127.0.0.1:8000/>. Create a student account, choose **Try a sample d
 
 To test the manual-payment gate, submit a demonstration reference. Sign in with the superuser you created, open `/staff/`, review the order, and record a **demonstration approval**. Sign back in as the student to download. **Do not send money in demonstration mode.** No built-in account or administrator password is seeded or shipped.
 
-`DOCUMENT_SANDBOX=local` is a development-only XML-processing mode. It runs in a separate child process with a timeout, but is **not an OS security boundary**. It never launches LibreOffice. Use the Docker mode before accepting untrusted public uploads.
+`DOCUMENT_SANDBOX=local` is a development-only XML-processing mode. It runs in a separate child process with a timeout, but is **not an OS security boundary**. It never launches LibreOffice. Use Docker or the network-denied Vercel Sandbox mode before accepting untrusted public uploads.
 
 ## PostgreSQL
 
-For Vercel, see the [deployment assessment and migration plan](docs/vercel.md). Vercel supports Django, but the current local-file storage and Docker worker need adaptation before the complete workflow can run there.
+For the hosted version, see [Vercel operation](docs/vercel.md). It uses separate preview/production Neon databases and private Blob stores, direct uploads up to 20 MB, a private queue consumer, and isolated LibreOffice processing.
 
 Set a unique `POSTGRES_PASSWORD` in `.env`, then:
 

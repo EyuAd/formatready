@@ -1,7 +1,10 @@
 from django.urls import path
 from django.contrib.auth.views import LogoutView
-from . import views
+from . import views, uploads
 urlpatterns = [
+    path('uploads/prepare/', uploads.prepare, name='upload_prepare'),
+    path('uploads/finish/', uploads.finish, name='upload_finish'),
+    path('internal/retention/', views.retention),
     path('', views.landing, name='home'), path('privacy/',views.privacy,name='privacy'),
     path('accounts/login/',views.SignIn.as_view(),name='login'),
     path('accounts/signup/',views.signup,name='signup'), path('accounts/logout/',LogoutView.as_view(),name='logout'),

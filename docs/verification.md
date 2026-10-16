@@ -1,11 +1,11 @@
 # Verification record
 
-Date: 15 October 2026. Local environment: Windows, Python 3.11, Django 5.2.18, SQLite. The app was opened and exercised in the Codex in-app browser.
+Date: 16 October 2026. Local environment: Windows, Python 3.11, Django 5.2.18, SQLite. The app was opened and exercised in the Codex in-app browser.
 
 ## Verified locally
 
-- **19 automated tests pass.** These cover the complete upload/inspect/heading-confirmation/format/payment/download flow and negative cases. `manage.py check` reports no issues; `makemigrations --check --dry-run` reports no missing migrations; static collection succeeds.
-- **PostgreSQL CI also passed:** [GitHub Actions run 38789619733](https://github.com/EyuAd/formatready/actions/runs/38789619733), using PostgreSQL 16 and Python 3.12 for commit `88735c56c3518050fffadf61beb85d9c917bb6bb`. This includes checks, migration consistency, the test suite and static collection. Subsequent changes only update this record and screenshot evidence.
+- **25 automated tests pass.** These cover the complete upload/inspect/heading-confirmation/format/payment/download flow and negative cases. `manage.py check` reports no issues; `makemigrations --check --dry-run` reports no missing migrations; static collection succeeds.
+- **PostgreSQL CI also passed:** [GitHub Actions run 38789619733](https://github.com/EyuAd/formatready/actions/runs/38789619733), using PostgreSQL 16 and Python 3.12 for commit `88735c56c3518050fffadf61beb85d9c917bb6bb`. This includes checks, migration consistency, the test suite and static collection. This records the earlier local release; the Vercel changes add cloud-specific coverage.
 - The fixture contains styled and unstyled headings, a table, embedded PNG, hyperlink, caption, equation, citation field, footnote, reference list and two source sections.
 - The output reopens with `python-docx`. Original text/table content, media bytes, note parts and equation content survive. Formatting rules and true Word TOC/PAGE fields are present. The original upload's SHA-256 is unchanged.
 - In the browser: sign-in → template rule view → sample upload → queue/inspection → four detected headings → cover details → formatting → actual structural preview → demo reference submission → pending state → separate staff approval with audit note → student order history → unlocked Word download.
@@ -17,9 +17,19 @@ Date: 15 October 2026. Local environment: Windows, Python 3.11, Django 5.2.18, S
 
 Evidence: `qa/desktop-final.jpg`, `qa/mobile-final.jpg`, `qa/tablet.jpg`, `qa/review.jpg`, `qa/payment-pending.jpg`, `qa/admin-approved.jpg`, `qa/downloads.jpg`, and the comparison captures listed in `design-qa.md`. All evidence uses synthetic demonstration data. Local test accounts/database/documents are excluded from Git.
 
-## Implemented, but not successfully exercised on this machine
+## Verified on Vercel
 
-- Networkless Docker processing, successful LibreOffice PDF conversion and Poppler page previews. Docker and LibreOffice were not installed here. Their invocation, limits, failure paths and deployment setup are included; the deployment acceptance test remains necessary.
+- Preview upload, private queue delivery, isolated inspection, heading confirmation, formatting and PDF page preview passed against the hosted application.
+- A 5,333,629-byte synthetic DOCX uploaded directly to private Blob in the browser, exceeding the Function request-body limit. Finalization created the owned document successfully.
+- The isolated cloud processor produced an actual DOCX, PDF and five page images with outbound networking denied. Its outputs were cleaned up after the standalone processor check.
+- Hosted unauthenticated and unpaid download gates returned the expected redirect and 403 responses.
+- Two Node tests verify valid upload grants and rejection of tampered, expired, oversized and invalid-path grants.
+- Cloud-specific Django coverage includes owner-bound upload intents, repeated finalization, expired or incomplete uploads, protected retention, and async queue delivery with duplicate suppression.
+- Queue testing exposed Django ORM access from an async callback; the subscriber now moves synchronous database and SDK work to a worker thread.
+
+## Not exercised
+
+- The alternative local Docker processor. LibreOffice conversion and Poppler previews were verified in Vercel Sandbox instead.
 - Native Microsoft Word visual/pagination verification. Reopening and OOXML/content assertions pass, but they are not a substitute for opening representative output in the Word versions used by students.
 
 ## Explicit limits
