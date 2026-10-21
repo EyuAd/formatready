@@ -4,7 +4,7 @@
   "regions": ["fra1"],
   "functions": {
     "config/wsgi.py": {"maxDuration": 300},
-    "api/files.mjs": {"maxDuration": 30}
+    "api/files.ts": {"maxDuration": 30}
   },
   "crons": [{"path": "/internal/retention/", "schedule": "0 3 * * *"}]
 }

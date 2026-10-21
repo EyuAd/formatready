@@ -1,6 +1,6 @@
 # Vercel operation
 
-FormatReady runs native Django on Vercel, with Neon PostgreSQL, private Vercel Blob, Vercel Queues and isolated Vercel Sandbox processing. The small Node function in `api/files.mjs` issues scoped Blob URLs through Vercel's signing SDK. Django static assets are collected automatically during builds.
+FormatReady runs native Django on Vercel, with Neon PostgreSQL, private Vercel Blob, Vercel Queues and isolated Vercel Sandbox processing. The small TypeScript function in `api/files.ts` issues scoped Blob URLs through Vercel's signing SDK. Vercel compiles this function during deployment. Browser TypeScript in `frontend/app.ts` compiles to the committed `static/app.js`; run `npm run build` before committing. CI verifies the output is current. Django static assets are collected automatically during builds.
 
 Public application: https://formatready.vercel.app. The connected GitHub repository is `EyuAd/formatready`; pushes to `codex/formatready-mvp` deploy production. Team and deployment-specific aliases remain protected.
 

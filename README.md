@@ -8,7 +8,7 @@ A small Django MVP for formatting academic Word documents while preserving the s
 
 ## What is implemented
 
-- Responsive server-rendered pages, self-hosted Inter and Bootstrap Icons, and lightweight JavaScript.
+- Responsive server-rendered pages, self-hosted Inter and Bootstrap Icons, and a TypeScript browser client.
 - Account creation and sign-in, per-user order history, private uploads, authorized downloads and deletion.
 - Configurable template rules, required cover fields, version snapshots, and Django administration for source guidelines, review and disabling.
 - DOCX package validation, heading suggestions/confirmation, durable Vercel Queues (or a local database-backed worker), retryable jobs, and stale-job recovery.
@@ -22,6 +22,12 @@ A small Django MVP for formatting academic Word documents while preserving the s
 No AI API key, paid AI dependency, Redis or extra application microservice is needed. PostgreSQL is configured through `DATABASE_URL`; SQLite is a convenient local-only default.
 
 ## Local setup
+
+Browser code lives in `frontend/app.ts`; the private file-access function lives in `api/files.ts`.
+Use Node 24 and run `npm ci`, then `npm run build` after editing TypeScript. Run `npm run watch` while developing.
+`npm run typecheck` checks both browser and server code; `npm test` runs the TypeScript tests.
+The compiled `static/app.js` is committed so Django can serve it without a Node process.
+CI rebuilds it and rejects out-of-date generated JavaScript. Edit the `.ts` source, not the generated `.js` file.
 
 Python 3.11 or 3.12 is supported. Run from this directory.
 
@@ -134,7 +140,9 @@ core/                   models, forms, views, admin and package formatter
 core/migrations/        database migrations
 core/management/        worker, demo seed and retention cleanup
 templates/              server-rendered student and staff pages
-static/                 CSS, lightweight JS, local fonts/icons and their licenses
+frontend/               TypeScript browser source
+api/                    TypeScript private file-access function
+static/                 CSS, compiled browser JS, local fonts/icons and licenses
 processor.py            credential-free document subprocess/container entry point
 samples/                synthetic DOCX fixtures
 scripts/make_samples.py reproducible fixture generator

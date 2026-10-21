@@ -1,5 +1,9 @@
 # Verification record
 
+## Figma and TypeScript update — 21 October 2026
+
+The Figma interface replaces the former workspace. Browser and file-access source is TypeScript; static/app.js is compiled by npm run build. Strict build and both signed-grant tests pass. The 25 existing Django tests and six new workspace permission/filter/settings tests pass. Hosted sample and 5.3 MB direct uploads pass processing, PDF/page generation, and download gates. The in-app browser exercised the TypeScript upload, heading/cover flow, actual page preview, page switching/zoom, demonstration approval, and 390 px responsive navigation. See design-qa.md for current comparison evidence. The historical release record below describes the superseded interface.
+
 Date: 16 October 2026. Local environment: Windows, Python 3.11, Django 5.2.18, SQLite. The app was opened and exercised in the Codex in-app browser.
 
 ## Verified locally

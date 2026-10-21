@@ -1,86 +1,281 @@
-'use strict';
-const fileInput = document.getElementById('document-input');
+"use strict";
+function requiredElement(selector) {
+    const element = document.querySelector(selector);
+    if (!element)
+        throw new Error(`Missing interface element: ${selector}`);
+    return element;
+}
+const fileInput = document.querySelector('#document-input');
 const dropzone = document.getElementById('dropzone');
 if (fileInput && dropzone) {
-  const form = document.getElementById('upload-form');
-  const button = document.getElementById('upload-submit');
-  const error = document.getElementById('file-error');
-  function showFile() {
-    const file = fileInput.files[0];
-    const valid = file && /\.docx$/i.test(file.name) && file.size <= 20 * 1024 * 1024 && file.size > 100;
-    error.classList.toggle('hidden', !file || valid);
-    error.textContent = valid ? '' : 'Choose a .docx file up to 20 MB.';
-    button.classList.toggle('hidden', !valid);
-    document.querySelector('.file-button').textContent = valid ? 'Choose another file' : 'Choose document';
-    document.querySelector('.file-button').classList.toggle('secondary', !!valid);
-    document.getElementById('file-heading').textContent = valid ? file.name : 'Upload your Word document';
-    document.getElementById('file-description').textContent = valid ? `${(file.size / 1024).toFixed(0)} KB · Ready to upload` : 'Drag and drop a .docx file · Up to 20 MB';
-    document.querySelector('.file-button').classList.remove('hidden');
-  }
-  fileInput.addEventListener('change', showFile);
-  for (const type of ['dragenter','dragover']) dropzone.addEventListener(type, event => {event.preventDefault();dropzone.classList.add('dragover');});
-  for (const type of ['dragleave','drop']) dropzone.addEventListener(type, event => {event.preventDefault();dropzone.classList.remove('dragover');});
-  dropzone.addEventListener('drop', event => {
-    if (event.dataTransfer.files.length === 1) {fileInput.files = event.dataTransfer.files;showFile();}
-    else {error.classList.remove('hidden');error.textContent='Please choose one document at a time.';}
-  });
-  let pendingIntent = null;
-  fileInput.addEventListener('change', () => {pendingIntent = null;});
-  form.addEventListener('submit', async event => {
-    if (event.submitter?.name === 'sample') {fileInput.disabled = true; return;}
-    if (!fileInput.files.length) {event.preventDefault();error.classList.remove('hidden');error.textContent='Choose a document first.';return;}
-    button.disabled=true;button.textContent='Uploading your document…';
-    if (!form.dataset.directUpload) return;
-    event.preventDefault();
-    const csrf = form.querySelector('[name=csrfmiddlewaretoken]').value;
-    const file = fileInput.files[0];
-    const post = async (url, data) => {
-      const response = await fetch(url, {method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json','X-CSRFToken':csrf}, body:JSON.stringify(data)});
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'The upload could not finish. Please try again.');
-      return result;
-    };
-    try {
-      if (!pendingIntent) {
-        const prepared = await post('/uploads/prepare/', {name:file.name, size:file.size, template:form.template.value, submission_key:form.submission_key.value});
-        if (prepared.redirect) {location.assign(prepared.redirect);return;}
-        const access = await post('/api/files', {capability:prepared.capability});
-        const uploaded = await fetch(access.url, {method:'PUT', headers:{'Content-Type':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}, body:file});
-        if (!uploaded.ok && uploaded.status !== 409) throw new Error('Upload interrupted. Please try again.');
-        pendingIntent = prepared.intent;
-      }
-      button.textContent = 'Checking your document…';
-      const finished = await post('/uploads/finish/', {intent:pendingIntent});
-      location.assign(finished.redirect);
-    } catch (failure) {
-      error.textContent = failure.message || 'Connection interrupted. Please try again.';
-      error.classList.remove('hidden');
-      button.disabled = false; button.textContent = 'Try upload again';
+    const form = requiredElement('#upload-form');
+    const button = requiredElement('#upload-submit');
+    const error = requiredElement('#file-error');
+    const fileButton = requiredElement('.file-button');
+    const fileHeading = requiredElement('#file-heading');
+    const fileDescription = requiredElement('#file-description');
+    const templateSelect = requiredElement('#id_template');
+    const submissionKey = requiredElement('[name=submission_key]');
+    const input = fileInput;
+    let pendingIntent = null;
+    function resetUpload() {
+        pendingIntent = null;
+        submissionKey.value = crypto.randomUUID();
     }
-  });
-  const templates = JSON.parse(document.getElementById('template-data').textContent);
-  document.getElementById('id_template').addEventListener('change', event => {
-    const selected = templates[event.target.value];
-    if (!selected) return;
-    document.getElementById('template-label').textContent = selected.sample ? 'Sample template — not university approved.' : 'Reviewed from administrator-supplied guidelines.';
-    document.getElementById('rules-link').href = selected.url;
-  });
+    function showFile() {
+        const file = input.files?.[0];
+        const valid = !!file && /\.docx$/i.test(file.name) && file.size <= 20 * 1024 * 1024 && file.size > 100;
+        error.classList.toggle('hidden', !file || valid);
+        error.textContent = valid ? '' : 'Choose a .docx file up to 20 MB.';
+        button.disabled = !valid;
+        fileButton.textContent = valid ? 'Choose another file' : 'Browse files';
+        fileButton.classList.toggle('secondary', valid);
+        fileHeading.textContent = valid ? file.name : 'Upload your Word document';
+        fileDescription.textContent = valid ? `${(file.size / 1024).toFixed(0)} KB · Ready to upload` : 'Drag and drop a .docx file · Up to 20 MB';
+        fileButton.classList.remove('hidden');
+    }
+    input.addEventListener('change', showFile);
+    for (const type of ['dragenter', 'dragover']) {
+        dropzone.addEventListener(type, event => { event.preventDefault(); dropzone.classList.add('dragover'); });
+    }
+    for (const type of ['dragleave', 'drop']) {
+        dropzone.addEventListener(type, event => { event.preventDefault(); dropzone.classList.remove('dragover'); });
+    }
+    dropzone.addEventListener('drop', event => {
+        if (event.dataTransfer?.files.length === 1) {
+            input.files = event.dataTransfer.files;
+            resetUpload();
+            showFile();
+        }
+        else {
+            error.classList.remove('hidden');
+            error.textContent = 'Please choose one document at a time.';
+        }
+    });
+    input.addEventListener('change', resetUpload);
+    fileButton.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            input.click();
+        }
+    });
+    form.addEventListener('submit', async (event) => {
+        if (event.submitter?.getAttribute('name') === 'sample') {
+            input.disabled = true;
+            return;
+        }
+        const file = input.files?.[0];
+        if (!file) {
+            event.preventDefault();
+            error.classList.remove('hidden');
+            error.textContent = 'Choose a document first.';
+            return;
+        }
+        button.disabled = true;
+        button.textContent = 'Uploading your document…';
+        if (!form.dataset.directUpload)
+            return;
+        event.preventDefault();
+        const csrf = requiredElement('#upload-form [name=csrfmiddlewaretoken]').value;
+        const post = async (url, data) => {
+            const response = await fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf }, body: JSON.stringify(data) });
+            const result = await response.json();
+            if (!response.ok) {
+                const message = typeof result === 'object' && result !== null && 'error' in result && typeof result.error === 'string' ? result.error : 'The upload could not finish. Please try again.';
+                throw new Error(message);
+            }
+            // These response contracts are provided by our Django and file-access endpoints.
+            return result;
+        };
+        try {
+            if (!pendingIntent) {
+                const prepared = await post('/uploads/prepare/', { name: file.name, size: file.size, template: templateSelect.value, submission_key: submissionKey.value });
+                if ('redirect' in prepared) {
+                    location.assign(prepared.redirect);
+                    return;
+                }
+                const access = await post('/api/files', { capability: prepared.capability });
+                const uploaded = await fetch(access.url, { method: 'PUT', headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }, body: file });
+                if (!uploaded.ok && uploaded.status !== 409)
+                    throw new Error('Upload interrupted. Please try again.');
+                pendingIntent = prepared.intent;
+            }
+            button.textContent = 'Checking your document…';
+            const finished = await post('/uploads/finish/', { intent: pendingIntent });
+            location.assign(finished.redirect);
+        }
+        catch (failure) {
+            error.textContent = failure instanceof Error && failure.message ? failure.message : 'Connection interrupted. Please try again.';
+            error.classList.remove('hidden');
+            button.disabled = false;
+            button.textContent = 'Try upload again';
+        }
+    });
+    const templates = JSON.parse(requiredElement('#template-data').textContent || '{}');
+    templateSelect.addEventListener('change', () => {
+        resetUpload();
+        const selected = templates[templateSelect.value];
+        if (!selected)
+            return;
+        requiredElement('#template-label').textContent = selected.sample ? 'Sample template — not university approved.' : 'Reviewed from administrator-supplied guidelines.';
+        requiredElement('#rules-link').href = selected.url;
+        const title = document.getElementById('selected-template-name');
+        if (title)
+            title.textContent = selected.name;
+    });
+}
+// Responsive navigation keeps focus inside the open mobile menu.
+const sidebar = document.getElementById('workspace-nav');
+const navOpen = document.querySelector('[data-nav-open]');
+const scrim = document.querySelector('.scrim');
+function closeNavigation() {
+    sidebar?.classList.remove('sidebar-open');
+    navOpen?.setAttribute('aria-expanded', 'false');
+    if (scrim)
+        scrim.hidden = true;
+    document.body.classList.remove('navigation-open');
+}
+navOpen?.addEventListener('click', () => {
+    sidebar?.classList.add('sidebar-open');
+    navOpen.setAttribute('aria-expanded', 'true');
+    if (scrim)
+        scrim.hidden = false;
+    document.body.classList.add('navigation-open');
+    sidebar?.querySelector('[data-nav-close]')?.focus();
+});
+document.querySelectorAll('[data-nav-close]').forEach(button => button.addEventListener('click', () => { closeNavigation(); navOpen?.focus(); }));
+document.addEventListener('keydown', event => {
+    if (!sidebar?.classList.contains('sidebar-open'))
+        return;
+    if (event.key === 'Escape') {
+        closeNavigation();
+        navOpen?.focus();
+    }
+    if (event.key === 'Tab') {
+        const items = Array.from(sidebar.querySelectorAll('a,button')).filter(item => item.getClientRects().length > 0);
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+        }
+        else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+        }
+    }
+});
+matchMedia('(min-width: 761px)').addEventListener('change', event => { if (event.matches)
+    closeNavigation(); });
+document.querySelectorAll('[data-filter-form]').forEach(form => {
+    form.querySelectorAll('select').forEach(select => select.addEventListener('change', () => form.requestSubmit()));
+});
+const headingWorkspace = document.querySelector('[data-heading-workspace]');
+if (headingWorkspace) {
+    const panels = Array.from(headingWorkspace.querySelectorAll('[data-heading-panel]'));
+    const controls = headingWorkspace.querySelector('[data-heading-controls]');
+    const previous = headingWorkspace.querySelector('[data-heading-prev]');
+    const next = headingWorkspace.querySelector('[data-heading-next]');
+    const count = headingWorkspace.querySelector('[data-heading-count]');
+    let current = 0;
+    const selectPanel = (index) => {
+        current = Math.max(0, Math.min(index, panels.length - 1));
+        panels.forEach((panel, i) => { panel.hidden = i !== current; });
+        headingWorkspace.querySelectorAll('[data-heading-index]').forEach(button => {
+            const active = Number(button.dataset.headingIndex) === current;
+            button.classList.toggle('selected', active);
+            button.setAttribute('aria-pressed', String(active));
+        });
+        if (previous)
+            previous.disabled = current === 0;
+        if (next)
+            next.disabled = current === panels.length - 1;
+        if (count)
+            count.textContent = current === panels.length - 1 ? 'Cover details' : `Heading ${current + 1} of ${panels.length - 1}`;
+    };
+    headingWorkspace.querySelectorAll('[data-heading-index]').forEach(button => button.addEventListener('click', () => selectPanel(Number(button.dataset.headingIndex))));
+    headingWorkspace.querySelectorAll('select[name^="heading_"]').forEach(select => {
+        select.addEventListener('change', () => {
+            const index = select.closest('[data-heading-panel]')?.dataset.headingPanel;
+            const level = headingWorkspace.querySelector(`[data-heading-index="${index}" ] .level`);
+            if (level)
+                level.textContent = select.value === '0' ? 'Body' : `H${select.value}`;
+        });
+    });
+    previous?.addEventListener('click', () => selectPanel(current - 1));
+    next?.addEventListener('click', () => selectPanel(current + 1));
+    headingWorkspace.addEventListener('invalid', event => {
+        if (event.target instanceof HTMLElement) {
+            const panel = event.target.closest('[data-heading-panel]');
+            if (panel)
+                selectPanel(Number(panel.dataset.headingPanel));
+        }
+    }, true);
+    if (controls)
+        controls.hidden = false;
+    const invalidPanel = panels.findIndex(panel => panel.querySelector('.errorlist'));
+    selectPanel(invalidPanel >= 0 ? invalidPanel : 0);
+}
+const previewWorkspace = document.querySelector('[data-preview-workspace]');
+if (previewWorkspace) {
+    const pages = Array.from(previewWorkspace.querySelectorAll('[data-preview-page]'));
+    const previous = previewWorkspace.querySelector('[data-preview-prev]');
+    const next = previewWorkspace.querySelector('[data-preview-next]');
+    const count = previewWorkspace.querySelector('[data-preview-count]');
+    let current = 0;
+    const selectPage = (index) => {
+        current = Math.max(0, Math.min(index, pages.length - 1));
+        pages.forEach((page, i) => { page.hidden = i !== current; });
+        previewWorkspace.querySelectorAll('[data-preview-index]').forEach(button => {
+            const active = Number(button.dataset.previewIndex) === current;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+        });
+        if (count)
+            count.textContent = `Page ${current + 1} of ${pages.length}`;
+        if (previous)
+            previous.disabled = current === 0;
+        if (next)
+            next.disabled = current === pages.length - 1;
+    };
+    previewWorkspace.querySelectorAll('[data-preview-index]').forEach(button => button.addEventListener('click', () => selectPage(Number(button.dataset.previewIndex))));
+    previous?.addEventListener('click', () => selectPage(current - 1));
+    next?.addEventListener('click', () => selectPage(current + 1));
+    previewWorkspace.querySelector('[data-preview-zoom]')?.addEventListener('change', event => {
+        const select = event.currentTarget;
+        pages.forEach(page => { page.style.width = `${select.value}%`; page.style.maxWidth = `${560 * Number(select.value) / 100}px`; });
+    });
+    if (pages.length)
+        selectPage(0);
 }
 const polling = document.querySelector('[data-poll], [data-payment-poll]');
 if (polling) {
-  let failures=0;
-  async function checkStatus() {
-    if (document.hidden) {setTimeout(checkStatus, 5000);return;}
-    try {
-      const response=await fetch(polling.dataset.poll || polling.dataset.paymentPoll,{headers:{'Accept':'application/json'},cache:'no-store'});
-      if (!response.ok) throw new Error('Status unavailable');
-      const state=await response.json(); failures=0;
-      if (polling.dataset.poll && state.status !== polling.dataset.state || polling.dataset.paymentPoll && state.payment !== 'pending') {location.reload();return;}
-    } catch (_) {
-      failures++;
-      if (failures>=3) document.getElementById('poll-error')?.classList.remove('hidden');
+    const element = polling;
+    let failures = 0;
+    async function checkStatus() {
+        if (document.hidden) {
+            setTimeout(checkStatus, 5000);
+            return;
+        }
+        try {
+            const url = element.dataset.poll || element.dataset.paymentPoll;
+            if (!url)
+                throw new Error('Status unavailable');
+            const response = await fetch(url, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+            if (!response.ok)
+                throw new Error('Status unavailable');
+            const state = await response.json();
+            failures = 0;
+            if (element.dataset.poll && state.status !== element.dataset.state || element.dataset.paymentPoll && state.payment !== 'pending') {
+                location.reload();
+                return;
+            }
+        }
+        catch {
+            failures++;
+            if (failures >= 3)
+                document.getElementById('poll-error')?.classList.remove('hidden');
+        }
+        setTimeout(checkStatus, failures > 2 ? 10000 : 3000);
     }
-    setTimeout(checkStatus, failures>2 ? 10000 : 3000);
-  }
-  setTimeout(checkStatus, 2500);
+    setTimeout(checkStatus, 2500);
 }

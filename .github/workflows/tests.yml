@@ -35,4 +35,6 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: node --test scripts/files.test.mjs
+      - run: npm run build
+      - run: git diff --exit-code -- static/app.js
+      - run: npm test

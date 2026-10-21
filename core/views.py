@@ -5,21 +5,26 @@ import uuid
 from datetime import timedelta
 from pathlib import Path
 from django.conf import settings
+from django.core.exceptions import PermissionDenied
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth.views import LoginView
+from django.contrib.auth.models import User
 from django.db import transaction, IntegrityError
+from django.db.models import Q, Sum
 from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
-from .forms import SignupForm, UploadForm, CoverForm, PaymentForm, ReviewForm
+from .forms import SignupForm, UploadForm, CoverForm, PaymentForm, ReviewForm, AccountForm, SettingsForm
 from .models import AcademicTemplate, Order, PilotSettings, PaymentAudit
 from .services import rate_allowed, set_payment, dispatch_order
 from .storage import private_path, erase_order, read_private, write_private, delete_prefix, file_capability
 
 def landing(request):
+    if request.user.is_authenticated:
+        return redirect('overview')
     return render(request, 'landing.html')
 
 class SignIn(LoginView):
@@ -118,7 +123,42 @@ def owned(request, pk):
 
 @login_required
 def documents(request):
-    return render(request, 'documents.html', {'orders':Order.objects.filter(user=request.user).exclude(status='deleted')[:100]})
+    return document_library(request)
+
+def document_library(request, overview=False):
+    orders = Order.objects.filter(user=request.user).exclude(status='deleted')
+    continuation = orders.filter(status='headings', expires_at__gt=timezone.now()).first()
+    total = orders.count()
+    query = request.GET.get('q', '').strip()[:180]
+    status = request.GET.get('status', '')
+    if query:
+        orders = orders.filter(original_name__icontains=query)
+    if status == 'paid':
+        orders = orders.filter(status='ready', payment_status='paid')
+    elif status in ('headings', 'ready', 'failed', 'manual_review'):
+        orders = orders.filter(status=status)
+    elif status == 'processing':
+        orders = orders.filter(status__in=['queued', 'processing'])
+    sort = request.GET.get('sort', 'updated')
+    orders = orders.order_by({'name':'original_name', 'oldest':'created_at'}.get(sort, '-updated_at'))
+    return render(request, 'documents.html', {'orders':orders[:100], 'overview':overview,
+        'continuation':continuation, 'total':total, 'query':query, 'filter_status':status, 'sort':sort})
+
+@login_required
+def overview(request):
+    return document_library(request, overview=True)
+
+@login_required
+def account(request):
+    form = AccountForm(request.POST or None, instance=request.user)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, 'Your account details have been saved.')
+        return redirect('account')
+    return render(request, 'account.html', {'form':form})
+
+def help_page(request):
+    return render(request, 'help.html')
 
 @login_required
 def order_detail(request, pk):
@@ -241,13 +281,86 @@ def delete_document(request, pk):
 
 @permission_required('core.view_order', raise_exception=True)
 def staff_dashboard(request):
-    return render(request, 'staff.html', {'orders':Order.objects.exclude(status='deleted')[:100],
+    return render(request, 'staff.html', {'orders':Order.objects.select_related('user').exclude(status='deleted').filter(Q(payment_status='pending')|Q(status='failed')|Q(review_requested=True))[:50],
         'pending':Order.objects.filter(payment_status='pending').count(),
         'failures':Order.objects.filter(status='failed').count(),
-        'reviews':Order.objects.filter(review_requested=True).count()})
+        'reviews':Order.objects.filter(review_requested=True).count(),
+        'completed':Order.objects.filter(status='ready').count()})
 
-@permission_required('core.change_order', raise_exception=True)
+@permission_required('core.view_order', raise_exception=True)
+def staff_documents(request):
+    orders = Order.objects.select_related('user').exclude(status='deleted')
+    query = request.GET.get('q','').strip()[:180]
+    if query:
+        orders = orders.filter(Q(original_name__icontains=query)|Q(user__username__icontains=query))
+    return render(request, 'staff_documents.html', {'orders':orders[:100], 'query':query})
+
+@permission_required('core.view_order', raise_exception=True)
+def staff_payments(request, selected_order=None):
+    orders = Order.objects.select_related('user').exclude(status='deleted')
+    pending = orders.filter(payment_status='pending').count()
+    verified = orders.filter(payment_status='paid').count()
+    total = orders.filter(payment_status='paid', is_demo=False).aggregate(total=Sum('price_etb'))['total'] or 0
+    query = request.GET.get('q','').strip()[:180]
+    status = request.GET.get('status','')
+    if query:
+        orders = orders.filter(Q(original_name__icontains=query)|Q(user__username__icontains=query)|Q(transfer_reference__icontains=query))
+    if status in ('pending','paid','rejected','unpaid'):
+        orders = orders.filter(payment_status=status)
+    selected = selected_order
+    selected_id = request.GET.get('selected','')
+    if not selected and selected_id:
+        try:
+            selected = orders.filter(pk=uuid.UUID(selected_id)).first()
+        except ValueError:
+            pass
+    selected = selected or orders.filter(payment_status='pending').first() or orders.first()
+    return render(request, 'staff_payments.html', {'orders':orders.order_by('-updated_at')[:100],
+        'selected_order':selected, 'query':query, 'filter_status':status,
+        'pending':pending, 'verified':verified, 'verified_total':total,
+        'rejected':Order.objects.filter(payment_status='rejected').count()})
+
+@permission_required('core.view_academictemplate', raise_exception=True)
+def staff_templates(request):
+    return render(request, 'templates.html', {'templates':AcademicTemplate.objects.all(), 'manage_templates':True})
+
+@permission_required('core.view_academictemplate', raise_exception=True)
+def staff_template(request, pk):
+    template = get_object_or_404(AcademicTemplate, pk=pk)
+    return render(request, 'template_detail.html', {'template':template, 'rules':template.rules, 'manage_templates':True})
+
+@permission_required('auth.view_user', raise_exception=True)
+def staff_users(request):
+    query = request.GET.get('q','').strip()[:180]
+    users = User.objects.order_by('-date_joined')
+    if query:
+        users = users.filter(Q(username__icontains=query)|Q(email__icontains=query))
+    return render(request, 'staff_users.html', {'accounts':users[:100], 'query':query})
+
+@permission_required('core.view_paymentaudit', raise_exception=True)
+def staff_audit(request):
+    audits = PaymentAudit.objects.select_related('actor','order').order_by('-created_at')
+    query = request.GET.get('q','').strip()[:180]
+    status = request.GET.get('status','')
+    if query:
+        audits = audits.filter(Q(actor__username__icontains=query)|Q(note__icontains=query)|Q(order__original_name__icontains=query))
+    if status in ('paid','pending','rejected'):
+        audits = audits.filter(new_status=status)
+    return render(request, 'staff_audit.html', {'audits':audits[:100], 'query':query, 'filter_status':status})
+
+@permission_required('core.change_pilotsettings', raise_exception=True)
+def staff_settings(request):
+    form = SettingsForm(request.POST or None, instance=PilotSettings.current())
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, 'Pricing, payments and retention settings saved.')
+        return redirect('staff_settings')
+    return render(request, 'staff_settings.html', {'form':form})
+
+@permission_required(('core.change_order', 'core.view_order'), raise_exception=True)
 def verify_payment(request, pk):
+    if not request.user.is_staff:
+        raise PermissionDenied
     order = get_object_or_404(Order, pk=pk)
     if request.method == 'POST':
         try:
@@ -255,10 +368,10 @@ def verify_payment(request, pk):
                 raise ValueError('Confirm you independently checked the transfer, or that this is a demonstration approval.')
             set_payment(pk, request.user, request.POST.get('decision'), request.POST.get('note',''))
             messages.success(request, 'Payment decision recorded in the audit log.')
-            return redirect('staff_dashboard')
+            return redirect('staff_payments')
         except ValueError as exc:
             messages.error(request, str(exc))
-    return render(request, 'verify.html', {'order':order})
+    return staff_payments(request, selected_order=order)
 
 def privacy(request):
     return render(request, 'privacy.html')

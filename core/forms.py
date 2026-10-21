@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from .models import AcademicTemplate
+from .models import AcademicTemplate, PilotSettings
 from .rules import COVER_FIELDS
 
 class SignupForm(UserCreationForm):
@@ -34,3 +34,15 @@ class PaymentForm(forms.Form):
 
 class ReviewForm(forms.Form):
     note = forms.CharField(label='What should we check?', max_length=500, widget=forms.Textarea(attrs={'rows':3}))
+
+class AccountForm(forms.ModelForm):
+    email = forms.EmailField(required=True)
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name', 'email']
+
+class SettingsForm(forms.ModelForm):
+    class Meta:
+        model = PilotSettings
+        fields = ['price_etb', 'retention_days', 'demo_mode', 'payments_enabled', 'payment_instructions']
+        widgets = {'payment_instructions': forms.Textarea(attrs={'rows':5})}
