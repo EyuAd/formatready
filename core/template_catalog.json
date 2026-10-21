@@ -1,0 +1,2916 @@
+[
+  {
+    "key": "undergraduate-thesis",
+    "name": "Undergraduate thesis",
+    "category": "Theses & dissertations",
+    "description": "A structured starting point for a first research thesis.",
+    "topic": "Library study-space use",
+    "sections": [
+      {
+        "heading": "Abstract",
+        "example": "A fictional campus study explored how learners choose quiet spaces. Observations suggested that reliable seating mattered more than decorative features. The exercise demonstrates a concise research narrative; it does not represent a real study."
+      },
+      {
+        "heading": "Introduction",
+        "example": "The study asked which features students valued when choosing a reading area. Its scope was one fictional library and a short observation period, so findings cannot be extended to other institutions."
+      },
+      {
+        "heading": "Methodology",
+        "example": "Thirty synthetic observation records were grouped by seating availability, noise and charging access. No personal identifiers were collected. Frequencies were compared descriptively rather than used to make causal claims."
+      },
+      {
+        "heading": "Findings and discussion",
+        "example": "Twenty of the thirty records involved occupied quiet-zone desks. Charging access appeared in twelve records. Overlapping categories mean totals should not be added. These patterns support testing clearer signs before expanding facilities."
+      },
+      {
+        "heading": "Conclusion",
+        "example": "A small signage pilot is proposed, followed by another observation round. A full thesis would add a substantiated literature review, detailed methods, actual results and verified references."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3.5,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.5,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 1,
+        "alignment": "both"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    },
+    "omit_source_note": true
+  },
+  {
+    "key": "masters-dissertation",
+    "name": "Master’s dissertation",
+    "category": "Theses & dissertations",
+    "description": "A research-led layout with space for theory, methods and interpretation.",
+    "topic": "Repair services and repeat customers",
+    "sections": [
+      {
+        "heading": "Research context",
+        "example": "This illustrative dissertation examines trust in a fictional bicycle repair service. The central question concerns how clear explanations influence a customer's intention to return."
+      },
+      {
+        "heading": "Conceptual framework",
+        "example": "The working framework separates service clarity, perceived reliability and return intention. These are provisional constructs for the example; a real dissertation must justify them using verified scholarship."
+      },
+      {
+        "heading": "Research design",
+        "example": "A synthetic dataset contains forty questionnaire records and six invented interview summaries. Quantitative summaries are read alongside qualitative themes. No claim of statistical generalisation is made."
+      },
+      {
+        "heading": "Results and interpretation",
+        "example": "Twenty-eight records report clear estimates, while twenty-four indicate an intention to return. The overlap is descriptive and does not establish that estimates caused loyalty. Interview themes suggest exploring communication in greater depth."
+      },
+      {
+        "heading": "Limitations and implications",
+        "example": "The convenience sample and fictional setting constrain interpretation. A follow-up study should recruit across several workshops and specify consent, analysis and data-management procedures before fieldwork."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3.5,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.5,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 1,
+        "alignment": "both"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    },
+    "omit_source_note": true
+  },
+  {
+    "key": "doctoral-dissertation",
+    "name": "Doctoral dissertation",
+    "category": "Theses & dissertations",
+    "description": "An extended research structure for contribution, evidence and limitations.",
+    "topic": "Community archive stewardship",
+    "sections": [
+      {
+        "heading": "Research problem",
+        "example": "This abbreviated example investigates how a fictional community archive assigns responsibility for preserving digital records. It demonstrates dissertation structure rather than a completed doctoral contribution."
+      },
+      {
+        "heading": "Theoretical position",
+        "example": "Stewardship is treated as an ongoing allocation of duties among contributors, coordinators and users. A full dissertation would locate this position within established research and explain competing interpretations."
+      },
+      {
+        "heading": "Methodological approach",
+        "example": "The invented design compares three archive teams using document review and interviews. Cases are selected for contrasting governance arrangements. An audit trail would connect coding decisions to source material."
+      },
+      {
+        "heading": "Analytical contribution",
+        "example": "The example distinguishes custody, description and access decisions. Treating these as separate responsibilities reveals possible gaps when volunteers leave. This is an illustrative proposition requiring empirical validation."
+      },
+      {
+        "heading": "Conclusion and future research",
+        "example": "The proposed contribution is a responsibility map that can be tested in other settings. Future work should examine long-term maintenance, conflicting permissions and the effect of changing membership."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3.5,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.5,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 1,
+        "alignment": "both"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    },
+    "omit_source_note": true
+  },
+  {
+    "key": "research-proposal",
+    "name": "Research proposal",
+    "category": "Proposals",
+    "description": "Plan a research question, method, ethics and timetable.",
+    "topic": "Bus-stop information study",
+    "sections": [
+      {
+        "heading": "Problem statement",
+        "example": "A fictional campus shuttle uses several temporary stops, but students receive inconsistent location updates. The proposal asks whether a single information board could reduce reported uncertainty."
+      },
+      {
+        "heading": "Objectives",
+        "example": "The primary objective is to document current information gaps. Secondary objectives are to compare two board layouts and identify accessibility requirements before a small pilot."
+      },
+      {
+        "heading": "Proposed methodology",
+        "example": "The plan combines a route-information audit with voluntary task-based interviews. Participants would locate a stop using each layout. A real project must secure the relevant permissions before recruiting."
+      },
+      {
+        "heading": "Ethics and data management",
+        "example": "Participation would be voluntary, and feedback would be recorded without names. Contact details, if needed for scheduling, would be stored separately and deleted after the pilot."
+      },
+      {
+        "heading": "Work plan",
+        "example": "Week one covers permissions and materials; week two covers recruitment; week three covers sessions; week four covers analysis and reporting. The schedule remains provisional until access is confirmed."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "project-proposal",
+    "name": "Project proposal",
+    "category": "Proposals",
+    "description": "Define deliverables, scope, resources and acceptance criteria.",
+    "topic": "Shared equipment booking",
+    "sections": [
+      {
+        "heading": "Project need",
+        "example": "A fictional student workshop coordinates shared tools using paper notes. Missed updates create duplicate reservations. The proposed project is a small booking register with clear ownership."
+      },
+      {
+        "heading": "Scope and deliverables",
+        "example": "The first release will list equipment, record reservations and show availability. Procurement, billing and predictive maintenance are outside the proposed scope."
+      },
+      {
+        "heading": "Implementation plan",
+        "example": "The team will map the current process, prototype the reservation screen, test with five volunteer users and revise the workflow before a controlled launch."
+      },
+      {
+        "heading": "Resources and risks",
+        "example": "The project assumes access to a shared computer and one workshop coordinator. The main risks are incomplete inventory records and unclear cancellation rules; both require decisions before development."
+      },
+      {
+        "heading": "Acceptance criteria",
+        "example": "A booking must prevent overlapping reservations for the same tool, show the responsible coordinator and retain a simple change history. Acceptance will use scripted scenarios agreed with the workshop."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "capstone-project",
+    "name": "Capstone project",
+    "category": "Projects & engineering",
+    "description": "Connect a practical problem to design, testing and reflection.",
+    "topic": "Rainwater tank level display",
+    "sections": [
+      {
+        "heading": "Problem and objectives",
+        "example": "A fictional garden team checks tank levels by opening the lid. This capstone develops a visible level indicator to reduce unnecessary checks and make refill decisions easier."
+      },
+      {
+        "heading": "Requirements",
+        "example": "The indicator must be readable from two metres, tolerate a sheltered outdoor location and show a clear fault state. The prototype is educational and is not a certified safety device."
+      },
+      {
+        "heading": "Design and implementation",
+        "example": "A sensor feeds a small controller that maps readings to three level bands. The display separates low water from sensor failure. Calibration uses marked containers before installation."
+      },
+      {
+        "heading": "Testing and evaluation",
+        "example": "Ten synthetic trials show correct bands in nine cases. The remaining case occurs near a threshold, suggesting a need for hysteresis and repeated readings before the displayed state changes."
+      },
+      {
+        "heading": "Reflection",
+        "example": "The main lesson is that fault communication matters as much as normal operation. Future work should assess weather protection and mounting stability with the actual users."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Arial",
+        "size_pt": 11,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 15,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "engineering-design",
+    "name": "Engineering design report",
+    "category": "Projects & engineering",
+    "description": "Record requirements, design alternatives and verification.",
+    "topic": "Adjustable reading stand",
+    "sections": [
+      {
+        "heading": "Design brief",
+        "example": "The example develops an adjustable stand for a fictional study desk. The aim is to support different reading angles while keeping the prototype easy to assemble."
+      },
+      {
+        "heading": "Constraints and criteria",
+        "example": "The stand must fit a small desktop, avoid sharp exposed edges and allow adjustment without loose parts. Load limits must be established through appropriate testing before real use."
+      },
+      {
+        "heading": "Concept selection",
+        "example": "Three concepts were compared: a fixed wedge, a hinged panel and a sliding support. The hinged panel was selected for its simpler adjustment and compact storage."
+      },
+      {
+        "heading": "Verification plan",
+        "example": "The prototype would be checked for stability at each angle, repeated adjustment and surface wear. The example records intended tests rather than claiming verified mechanical performance."
+      },
+      {
+        "heading": "Design review",
+        "example": "The chosen concept meets the educational brief but requires material and joint testing. The next iteration should improve the locking feedback and document any changes to dimensions."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Arial",
+        "size_pt": 11,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 15,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "software-project",
+    "name": "Software project report",
+    "category": "Projects & engineering",
+    "description": "Document software requirements, architecture and test results.",
+    "topic": "Volunteer shift planner",
+    "sections": [
+      {
+        "heading": "Problem and users",
+        "example": "A fictional community centre assigns shifts through messages that are difficult to reconcile. The software provides a shared view for coordinators and volunteers."
+      },
+      {
+        "heading": "Functional requirements",
+        "example": "Coordinators can create shifts and approve requests. Volunteers can view available slots and cancel their own requests. Role checks apply on the server for every protected action."
+      },
+      {
+        "heading": "System design",
+        "example": "The design separates authentication, shift scheduling and notifications. A relational store holds users, shifts and assignments. A uniqueness rule prevents duplicate assignments to the same slot."
+      },
+      {
+        "heading": "Testing",
+        "example": "The illustrative test plan covers concurrent requests, denied permissions, cancelled shifts and empty schedules. A successful interface response alone is insufficient; persisted assignments must also be checked."
+      },
+      {
+        "heading": "Deployment and maintenance",
+        "example": "The release plan includes backups, error reporting and a rollback path. User feedback will guide improvements to mobile navigation and notification timing."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Arial",
+        "size_pt": 11,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 15,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "lab-report",
+    "name": "Laboratory report",
+    "category": "Lab & fieldwork",
+    "description": "A concise experimental structure with results and uncertainty.",
+    "topic": "Cooling water observations",
+    "sections": [
+      {
+        "heading": "Aim",
+        "example": "The exercise examines the change in temperature of a small water sample over time. All values in this short example are synthetic and are supplied solely to illustrate reporting."
+      },
+      {
+        "heading": "Apparatus and procedure",
+        "example": "The imagined setup uses one container, a timer and a thermometer. Readings are taken at consistent intervals without changing the container position. Real procedures require an approved local safety assessment."
+      },
+      {
+        "heading": "Results",
+        "example": "The synthetic readings are 60, 54, 49 and 45 degrees Celsius at zero, two, four and six minutes. The largest interval change is six degrees, followed by five and four."
+      },
+      {
+        "heading": "Discussion",
+        "example": "The decreasing interval changes are consistent with a slowing cooling pattern in this invented series. Sensor response, ambient conditions and reading precision would influence an actual experiment."
+      },
+      {
+        "heading": "Conclusion",
+        "example": "The example shows a downward temperature trend. Further trials under controlled conditions would be needed before estimating a repeatable cooling rate."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "fieldwork-report",
+    "name": "Fieldwork report",
+    "category": "Lab & fieldwork",
+    "description": "Organise site observations, methods and limitations.",
+    "topic": "Neighbourhood footpath audit",
+    "sections": [
+      {
+        "heading": "Site and purpose",
+        "example": "A fictional neighbourhood audit records obstacles along a short pedestrian route. The purpose is to identify locations for a more detailed accessibility assessment."
+      },
+      {
+        "heading": "Observation method",
+        "example": "The route is divided into five segments. Each segment is described using surface condition, clear width and crossing points. Measurements are illustrative rather than surveyed values."
+      },
+      {
+        "heading": "Field observations",
+        "example": "Two segments contain temporary obstructions, one has an uneven surface and two have no recorded barrier. Photographs would require permission and careful avoidance of identifiable bystanders."
+      },
+      {
+        "heading": "Interpretation",
+        "example": "The observations suggest prioritising the uneven segment for further review. A single visit cannot establish whether temporary barriers recur or how conditions change after rain."
+      },
+      {
+        "heading": "Recommendations",
+        "example": "Repeat the audit at different times and involve route users before choosing interventions. Keep precise locations in a controlled project record rather than publishing unnecessary personal information."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "internship-report",
+    "name": "Internship report",
+    "category": "Professional practice",
+    "description": "Describe placement activities, learning and recommendations.",
+    "topic": "Library operations placement",
+    "sections": [
+      {
+        "heading": "Placement overview",
+        "example": "This fictional placement takes place in a small campus library. The student supports circulation, shelving and basic catalogue checks under a named supervisor."
+      },
+      {
+        "heading": "Activities undertaken",
+        "example": "Tasks include checking returned items, updating shelf labels and recording common user questions. The report distinguishes observed work from tasks completed independently."
+      },
+      {
+        "heading": "Learning outcomes",
+        "example": "The placement develops careful record keeping and clearer explanations of library procedures. A daily activity log helps connect each task to the agreed learning objectives."
+      },
+      {
+        "heading": "Challenges and response",
+        "example": "Inconsistent labels make some items difficult to locate. The student proposes a reviewed label checklist and tests it on one shelf before suggesting wider adoption."
+      },
+      {
+        "heading": "Reflection and recommendations",
+        "example": "A structured handover would help future interns understand recurring tasks. Confidential user information and internal records should remain outside the public report."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "industrial-attachment",
+    "name": "Industrial attachment report",
+    "category": "Professional practice",
+    "description": "Capture technical exposure, supervision and practical learning.",
+    "topic": "Workshop maintenance attachment",
+    "sections": [
+      {
+        "heading": "Organisation and assignment",
+        "example": "The fictional attachment is based in a maintenance workshop. Its learning plan introduces inspection records, work-order tracking and supervised equipment care."
+      },
+      {
+        "heading": "Technical activities",
+        "example": "The student observes routine checks, assists with approved record updates and prepares a parts list. Any restricted equipment work remains under qualified supervision."
+      },
+      {
+        "heading": "Process observation",
+        "example": "Work orders sometimes lack a clear completion note. A revised checklist links the reported issue, authorised action and supervisor sign-off in one record."
+      },
+      {
+        "heading": "Skills and professional practice",
+        "example": "The example highlights accurate terminology, escalation of uncertainty and respect for access boundaries. It does not present the student as qualified to perform unsupervised repairs."
+      },
+      {
+        "heading": "Conclusion",
+        "example": "The attachment connects classroom concepts to documented maintenance practice. A future rotation could add supervised exposure to planning and inventory reconciliation."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "seminar-paper",
+    "name": "Seminar paper",
+    "category": "Research & papers",
+    "description": "Build a focused argument for a seminar discussion.",
+    "topic": "Shared study spaces",
+    "sections": [
+      {
+        "heading": "Central argument",
+        "example": "This illustrative paper argues that study-space policies should distinguish quiet work from collaborative work. A single rule for every room may create avoidable conflicts."
+      },
+      {
+        "heading": "Context",
+        "example": "The fictional campus has rooms used for both discussion and independent reading. Students receive limited information about intended use, especially during busy periods."
+      },
+      {
+        "heading": "Analysis",
+        "example": "Clear room labels could make expectations visible before users enter. The policy should also account for learners who need conversation, assistive tools or flexible seating."
+      },
+      {
+        "heading": "Counterargument",
+        "example": "Labels alone may not resolve a shortage of suitable rooms. A useful response combines communication with observation of demand and a fair process for reporting problems."
+      },
+      {
+        "heading": "Discussion questions",
+        "example": "Which activities need separate spaces, and how should trade-offs be decided? A full seminar paper would substantiate these positions using verified literature and local evidence."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.5,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0.75,
+        "alignment": "both"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "literature-review",
+    "name": "Literature review",
+    "category": "Research & papers",
+    "description": "Structure a search strategy and thematic synthesis.",
+    "topic": "Feedback in project teams",
+    "sections": [
+      {
+        "heading": "Review question",
+        "example": "The example asks how project teams turn feedback into revised work. It demonstrates the organisation of a review and does not claim to summarise published research."
+      },
+      {
+        "heading": "Search strategy",
+        "example": "A real review would state databases, search strings, date limits and screening criteria. A decision log should explain why each source was included or excluded."
+      },
+      {
+        "heading": "Thematic synthesis",
+        "example": "The illustrative themes are timing, specificity and shared interpretation. The synthesis would compare evidence across studies rather than describe each paper in isolation."
+      },
+      {
+        "heading": "Critical appraisal",
+        "example": "Differences in setting, participants and outcome measures can limit comparisons. Claims about stronger evidence should be tied to explicit appraisal criteria."
+      },
+      {
+        "heading": "Research gap",
+        "example": "The proposed gap concerns how small teams document decisions after feedback. This remains a provisional question until a reproducible search and verified source review are completed."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.5,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0.75,
+        "alignment": "both"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "case-study",
+    "name": "Case study",
+    "category": "Research & papers",
+    "description": "Explore a bounded case with evidence and alternative explanations.",
+    "topic": "A fictional repair cafe",
+    "sections": [
+      {
+        "heading": "Case boundary",
+        "example": "The case concerns one imaginary repair cafe during its first month of operation. The focus is how volunteers coordinate incoming items and explain repair limits."
+      },
+      {
+        "heading": "Evidence sources",
+        "example": "The illustrative evidence consists of intake notes, a volunteer rota and invented interview summaries. A real case study should explain access, consent and triangulation."
+      },
+      {
+        "heading": "Case narrative",
+        "example": "Early sessions use one shared queue. Later sessions separate assessment from repair work, making waiting status easier to explain. This narrative is fictional."
+      },
+      {
+        "heading": "Analysis",
+        "example": "The changed queue may improve clarity, but volunteer experience and attendance could also influence outcomes. Alternative explanations should remain visible throughout the interpretation."
+      },
+      {
+        "heading": "Lessons and transferability",
+        "example": "The example suggests documenting hand-offs between roles. Other settings should assess their own constraints before adopting the same arrangement."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.5,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0.75,
+        "alignment": "both"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "research-paper",
+    "name": "Research paper",
+    "category": "Research & papers",
+    "description": "A single-column abstract, methods, results and discussion layout.",
+    "topic": "Digital queue reminders",
+    "sections": [
+      {
+        "heading": "Abstract",
+        "example": "This short illustrative paper examines queue reminders in a fictional student help desk. Synthetic records show fewer missed turns after a reminder pilot, but the design does not establish causality."
+      },
+      {
+        "heading": "Introduction",
+        "example": "The research question concerns whether clearer status messages could help students remain available for their turn. The example is limited to a hypothetical service setting."
+      },
+      {
+        "heading": "Methods",
+        "example": "Two invented sets of twenty visits are compared descriptively. The first uses a paper ticket, and the second adds a reminder. No real participants or service records are involved."
+      },
+      {
+        "heading": "Results and discussion",
+        "example": "Missed turns occur in six records before the pilot and three after it. Different attendance patterns could explain the change, so a controlled study would be needed."
+      },
+      {
+        "heading": "Conclusion",
+        "example": "The demonstration supports testing the message design with users. It does not justify a claim of proven effectiveness or substitute for a complete research paper."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "Letter",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.5,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0.75,
+        "alignment": "both"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "conference-paper",
+    "name": "Conference paper · single column",
+    "category": "Research & papers",
+    "description": "A readable working-paper format; adapt to the venue before submission.",
+    "topic": "Low-bandwidth timetable notices",
+    "sections": [
+      {
+        "heading": "Abstract",
+        "example": "This fictional paper proposes a lightweight timetable notice that remains readable on small screens. It illustrates a single-column working draft rather than a publisher-approved proceedings layout."
+      },
+      {
+        "heading": "Design problem",
+        "example": "Students in the imagined setting receive timetable changes as large image files. The prototype presents the same information as compact text with a clear update timestamp."
+      },
+      {
+        "heading": "Approach",
+        "example": "Three notice layouts are compared using sample tasks and invented observations. The assessment focuses on finding a room, identifying the changed session and checking the publication time."
+      },
+      {
+        "heading": "Illustrative evaluation",
+        "example": "The text layout supports all three tasks in the scripted walkthrough. This is a design demonstration, not empirical evidence of improved performance."
+      },
+      {
+        "heading": "Limitations and next steps",
+        "example": "A venue may require different margins, citation style or multiple columns. Authors must apply the actual conference instructions and validate accessibility with real users."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "Letter",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.5,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0.75,
+        "alignment": "both"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    },
+    "omit_source_note": true
+  },
+  {
+    "key": "technical-report",
+    "name": "Technical report",
+    "category": "Projects & engineering",
+    "description": "Present a technical problem, investigation and operational recommendations.",
+    "topic": "Shared printer fault review",
+    "sections": [
+      {
+        "heading": "Executive summary",
+        "example": "The fictional review investigates intermittent printing delays in a student resource room. The immediate recommendation is to improve queue visibility before replacing hardware."
+      },
+      {
+        "heading": "System context",
+        "example": "The imagined setup includes one shared printer, a local queue and several client devices. The report records observed symptoms separately from suspected causes."
+      },
+      {
+        "heading": "Investigation",
+        "example": "A synthetic log of twelve jobs shows four delays following large submissions. The review compares queue state and file size without capturing document contents."
+      },
+      {
+        "heading": "Findings",
+        "example": "The invented pattern suggests that large jobs can occupy the queue for extended periods. It does not rule out driver, network or device faults."
+      },
+      {
+        "heading": "Recommendations",
+        "example": "Introduce job-size guidance, publish queue status and gather a bounded diagnostic log. Any configuration change should have an owner and a tested rollback procedure."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Arial",
+        "size_pt": 11,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 15,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "feasibility-study",
+    "name": "Feasibility study",
+    "category": "Business & policy",
+    "description": "Compare options, assumptions, costs and a decision gate.",
+    "topic": "Campus refill station",
+    "sections": [
+      {
+        "heading": "Opportunity",
+        "example": "A fictional campus group is considering a refill station for reusable bottles. The feasibility question is whether a small supervised pilot is practical within existing facilities."
+      },
+      {
+        "heading": "Options",
+        "example": "The options are a staffed refill point, a fixed station and a decision to defer. Each is compared for staffing, upkeep, access and required approvals."
+      },
+      {
+        "heading": "Cost assumptions",
+        "example": "Illustrative setup costs are 120, 260 and zero budget units respectively. These are invented comparison figures, not quotations or a procurement budget."
+      },
+      {
+        "heading": "Risk and viability",
+        "example": "The staffed option requires predictable volunteer coverage. The fixed station needs facilities approval and an agreed maintenance plan. Neither option is ready for launch without those commitments."
+      },
+      {
+        "heading": "Recommendation",
+        "example": "Proceed only to a small planning pilot for the staffed option. Confirm water quality responsibilities, actual costs and an accountable operator before any public use."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Arial",
+        "size_pt": 11,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 15,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "business-report",
+    "name": "Business research report",
+    "category": "Business & policy",
+    "description": "Frame a business question, evidence and actionable recommendations.",
+    "topic": "Campus stationery stock",
+    "sections": [
+      {
+        "heading": "Business question",
+        "example": "The fictional shop wants to reduce unavailable essential items without increasing unused stock. The report examines a small invented record of weekly demand."
+      },
+      {
+        "heading": "Method",
+        "example": "Synthetic sales and stock-out notes are grouped by item type over four weeks. The analysis treats missing records as unknown rather than assuming no demand."
+      },
+      {
+        "heading": "Findings",
+        "example": "Notebooks account for twelve stock-out notes, pens for five and folders for two. These counts describe reported events and do not measure lost sales directly."
+      },
+      {
+        "heading": "Options and recommendation",
+        "example": "A smaller, more frequent notebook reorder is proposed for testing. The shop should compare availability and leftover stock before extending the approach to other categories."
+      },
+      {
+        "heading": "Implementation measures",
+        "example": "Track stock-out events, delivery lead time and ending stock each week. Review the pilot after one month using actual records and an agreed spending limit."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Arial",
+        "size_pt": 11,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 15,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "policy-brief",
+    "name": "Policy brief",
+    "category": "Business & policy",
+    "description": "A compact decision-focused brief with options and next steps.",
+    "topic": "Clearer campus noticeboards",
+    "sections": [
+      {
+        "heading": "Decision requested",
+        "example": "Approve a four-week pilot of a standard notice layout on two fictional campus boards. The proposal aims to make deadlines, locations and contacts easier to find."
+      },
+      {
+        "heading": "Problem",
+        "example": "Existing notices in the imagined setting use inconsistent placement for key information. Readers must search each notice to identify the required action."
+      },
+      {
+        "heading": "Policy options",
+        "example": "Options are voluntary guidance, a shared publishing template or a central approval process. The shared template offers consistency while preserving local responsibility for content."
+      },
+      {
+        "heading": "Recommendation",
+        "example": "Pilot a template with a visible title, action, deadline and contact. Provide a plain-text alternative and avoid relying on colour alone to communicate urgency."
+      },
+      {
+        "heading": "Implementation and review",
+        "example": "Assign a board coordinator, collect reader feedback and check expired notices weekly. Decide whether to expand after reviewing accessibility and maintenance effort."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Arial",
+        "size_pt": 11,
+        "line_spacing": 1,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 15,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "evaluation-report",
+    "name": "Evaluation report",
+    "category": "Evaluation & data",
+    "description": "Connect evaluation questions to evidence, findings and improvements.",
+    "topic": "Peer mentoring pilot",
+    "sections": [
+      {
+        "heading": "Programme overview",
+        "example": "The fictional mentoring pilot pairs new students with volunteer peers for four weeks. The evaluation focuses on delivery and perceived usefulness, not long-term academic outcomes."
+      },
+      {
+        "heading": "Evaluation questions",
+        "example": "Were planned meetings held, and did participants understand where to seek further help? The example separates programme activity from any claim of impact."
+      },
+      {
+        "heading": "Methods and evidence",
+        "example": "Synthetic attendance logs and an invented anonymous feedback summary are compared. Feedback is optional, so missing responses may differ from completed ones."
+      },
+      {
+        "heading": "Findings",
+        "example": "Eighteen of twenty planned meetings are recorded. Twelve of sixteen feedback records describe the signposting as useful. These small fictional counts support discussion rather than generalisation."
+      },
+      {
+        "heading": "Improvement plan",
+        "example": "Clarify rescheduling rules and provide a brief resource sheet. A future evaluation should define outcome measures before the next cohort begins."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Arial",
+        "size_pt": 11,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 15,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "survey-report",
+    "name": "Survey report",
+    "category": "Evaluation & data",
+    "description": "Report questionnaire methods, response patterns and limitations.",
+    "topic": "Study room preferences",
+    "sections": [
+      {
+        "heading": "Purpose",
+        "example": "The fictional survey explores preferences for study-room booking. It demonstrates how to report response counts without presenting a convenience sample as representative."
+      },
+      {
+        "heading": "Questionnaire and sampling",
+        "example": "A short imagined questionnaire asks about booking duration and confirmation messages. Thirty synthetic responses are used; no real respondents were surveyed."
+      },
+      {
+        "heading": "Results",
+        "example": "Eighteen records favour one-hour slots and twelve favour two-hour slots. Twenty-two prefer a confirmation message. The questions measure different preferences and should be reported separately."
+      },
+      {
+        "heading": "Limitations",
+        "example": "The example omits non-response information and uses a small invented sample. An actual report should explain recruitment, missing data and the full question wording."
+      },
+      {
+        "heading": "Recommendations",
+        "example": "Test both booking durations before choosing one policy. Keep a copy of the questionnaire and define how open-text comments will be anonymised."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Arial",
+        "size_pt": 11,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 15,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "reflective-report",
+    "name": "Reflective practice report",
+    "category": "Professional practice",
+    "description": "Move from an experience to analysis, learning and an action plan.",
+    "topic": "Leading a group planning session",
+    "sections": [
+      {
+        "heading": "Experience",
+        "example": "In this fictional reflection, a student facilitates a group planning meeting. The session ends with several ideas but no clear agreement about who will complete each task."
+      },
+      {
+        "heading": "Response",
+        "example": "The facilitator initially interprets the discussion as productive because everyone contributes. Later, overlapping work reveals that participation did not guarantee a shared understanding."
+      },
+      {
+        "heading": "Analysis",
+        "example": "The meeting lacks a visible decision record and a final check of responsibilities. The reflection distinguishes observable events from assumptions about other participants' intentions."
+      },
+      {
+        "heading": "Learning",
+        "example": "A useful facilitation process includes summarising decisions, checking capacity and confirming owners. The student also recognises a need to invite quieter participants without placing them under pressure."
+      },
+      {
+        "heading": "Action plan",
+        "example": "At the next meeting, use a simple task log and reserve five minutes for confirmation. Review the log one week later to see whether responsibilities remained clear."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "community-service",
+    "name": "Community service report",
+    "category": "Professional practice",
+    "description": "Document objectives, activities, participation and follow-up.",
+    "topic": "Neighbourhood book exchange",
+    "sections": [
+      {
+        "heading": "Service objectives",
+        "example": "The fictional project establishes a small supervised book exchange. Its objectives are to organise donated books and explain how community members can borrow and return them."
+      },
+      {
+        "heading": "Planning and participation",
+        "example": "A volunteer team agrees collection hours, sorting rules and a contact person. Contributions are voluntary, and the example avoids recording identifiable participant details."
+      },
+      {
+        "heading": "Activities and outputs",
+        "example": "The invented activity log records forty books sorted and three information sessions held. These outputs do not by themselves demonstrate improved reading access."
+      },
+      {
+        "heading": "Challenges",
+        "example": "Some donations are unsuitable for the agreed collection. A clearer acceptance guide reduces uncertainty and helps volunteers explain decisions consistently."
+      },
+      {
+        "heading": "Follow-up",
+        "example": "Assign a caretaker for the shelf and review borrowing patterns after a month. The report should distinguish continued maintenance commitments from activities completed during the project."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "teaching-practice",
+    "name": "Teaching practice report",
+    "category": "Professional practice",
+    "description": "Connect lesson planning, classroom observation and reflection.",
+    "topic": "Introducing simple data charts",
+    "sections": [
+      {
+        "heading": "Placement context",
+        "example": "This fictional teaching-practice example concerns a supervised lesson on reading simple charts. It uses invented classroom observations and contains no identifiable learner information."
+      },
+      {
+        "heading": "Lesson objectives and plan",
+        "example": "Learners should identify labels, compare values and explain one pattern. The plan moves from a teacher demonstration to paired practice and an individual exit task."
+      },
+      {
+        "heading": "Classroom observation",
+        "example": "The imagined observation notes show that some learners read bar height correctly but overlook the axis scale. The teacher pauses to compare two charts with different scales."
+      },
+      {
+        "heading": "Assessment and reflection",
+        "example": "The exit task checks both the stated value and the explanation. The reflection recognises that correct answers can mask uncertainty about how the scale works."
+      },
+      {
+        "heading": "Next lesson",
+        "example": "Begin with a short scale-reading check, then use examples with clear labels. Discuss the revised plan with the supervising teacher before delivery."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "action-research",
+    "name": "Action research report",
+    "category": "Research & papers",
+    "description": "Describe a plan–act–observe–reflect cycle in practice.",
+    "topic": "Improving project handovers",
+    "sections": [
+      {
+        "heading": "Practice problem",
+        "example": "A fictional project team frequently repeats work after handovers. The inquiry asks whether a short completion checklist can make the next person's starting point clearer."
+      },
+      {
+        "heading": "Plan and action",
+        "example": "The team agrees a checklist covering current status, next action and unresolved questions. It is introduced for one small workstream during a two-week cycle."
+      },
+      {
+        "heading": "Observation",
+        "example": "Synthetic notes record fewer requests for missing status information but continued uncertainty about ownership. The observation is local and cannot establish a general effect."
+      },
+      {
+        "heading": "Reflection",
+        "example": "The checklist captures progress but does not make responsibility explicit. Team members propose adding an owner and a review date rather than expanding every field."
+      },
+      {
+        "heading": "Next cycle",
+        "example": "Test the revised checklist in the same workstream and compare the kinds of clarification requested. Keep the inquiry voluntary and avoid using the notes for individual performance ratings."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.5,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0.75,
+        "alignment": "both"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "environmental-assessment",
+    "name": "Environmental assessment report",
+    "category": "Lab & fieldwork",
+    "description": "An educational screening structure for impacts and mitigation.",
+    "topic": "Student garden expansion",
+    "sections": [
+      {
+        "heading": "Project description",
+        "example": "This fictional educational screening considers extending a small campus garden. It is a reporting example and is not a statutory environmental assessment or approval document."
+      },
+      {
+        "heading": "Baseline observations",
+        "example": "The invented site description notes existing planted beds, a footpath and seasonal runoff. A real assessment would require qualified review and site-specific measurements."
+      },
+      {
+        "heading": "Potential impacts",
+        "example": "Possible issues include disturbance of the path edge, water demand and soil movement during rain. The example distinguishes potential effects from verified impacts."
+      },
+      {
+        "heading": "Mitigation and monitoring",
+        "example": "Proposed measures include retaining a path buffer, limiting disturbed ground and checking drainage after rainfall. Responsibilities and inspection intervals must be agreed before work begins."
+      },
+      {
+        "heading": "Conclusion",
+        "example": "The example identifies questions for further investigation. It does not establish compliance, predict actual environmental outcomes or authorise construction."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "data-analysis",
+    "name": "Data analysis report",
+    "category": "Evaluation & data",
+    "description": "Make data preparation, analysis and uncertainty explicit.",
+    "topic": "Help desk waiting times",
+    "sections": [
+      {
+        "heading": "Analytical question",
+        "example": "The fictional help desk wants to understand when waiting times are longest. The example analyses a small synthetic dataset rather than real service records."
+      },
+      {
+        "heading": "Data preparation",
+        "example": "Twenty invented visits are checked for missing timestamps and consistent units. Two incomplete records are excluded from duration summaries and retained in a quality log."
+      },
+      {
+        "heading": "Descriptive results",
+        "example": "Among the eighteen complete records, the median wait is eight minutes. The busiest example interval has a median of twelve minutes. These values are synthetic and not performance benchmarks."
+      },
+      {
+        "heading": "Interpretation and limitations",
+        "example": "Arrival patterns and staffing may both influence waiting time. The small dataset supports a descriptive view but cannot identify causes or predict future demand."
+      },
+      {
+        "heading": "Recommended next step",
+        "example": "Collect a longer, privacy-preserving series with consistent timestamps. Agree on measures before comparing intervals, and report excluded records alongside the main findings."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "A4",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Arial",
+        "size_pt": 11,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 15,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  },
+  {
+    "key": "experiment-protocol",
+    "name": "Experiment protocol",
+    "category": "Lab & fieldwork",
+    "description": "Specify a planned experiment, controls and recording process.",
+    "topic": "Paper bridge model comparison",
+    "sections": [
+      {
+        "heading": "Research question",
+        "example": "This fictional classroom protocol compares the deflection of folded paper bridge models. It is an educational planning example and must be adapted to the local supervised activity."
+      },
+      {
+        "heading": "Variables and controls",
+        "example": "The fold pattern is the intended independent variable. Paper size, span and observation position are held constant. Actual load limits and safe working arrangements require instructor approval."
+      },
+      {
+        "heading": "Procedure",
+        "example": "Prepare labelled models, place each on the same supports and apply only instructor-approved test loads. Record deflection using a consistent method and stop if the setup becomes unstable."
+      },
+      {
+        "heading": "Data recording and analysis",
+        "example": "Use a table with model, trial, approved load and observed deflection. Repeat measurements where safe, retain unsuccessful trials and summarise variability rather than reporting only the best result."
+      },
+      {
+        "heading": "Safety and review",
+        "example": "The supervisor must review materials, supports and the test area before the activity. No load values or operating instructions in this example should be treated as a safety specification."
+      }
+    ],
+    "rules": {
+      "page": {
+        "size": "Letter",
+        "margins_cm": {
+          "top": 2.5,
+          "bottom": 2.5,
+          "left": 3,
+          "right": 2.5
+        }
+      },
+      "body": {
+        "font": "Times New Roman",
+        "size_pt": 12,
+        "line_spacing": 1.15,
+        "space_before_pt": 0,
+        "space_after_pt": 6,
+        "first_line_cm": 0,
+        "alignment": "left"
+      },
+      "headings": {
+        "1": {
+          "size_pt": 16,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6,
+          "page_break_before": false
+        },
+        "2": {
+          "size_pt": 14,
+          "bold": true,
+          "space_before_pt": 12,
+          "space_after_pt": 6
+        },
+        "3": {
+          "size_pt": 12,
+          "bold": true,
+          "space_before_pt": 10,
+          "space_after_pt": 6
+        }
+      },
+      "cover": {
+        "enabled": false,
+        "required_fields": [
+          "title",
+          "student_name"
+        ],
+        "fields": [
+          "student_name",
+          "student_id",
+          "university",
+          "department",
+          "title",
+          "supervisor",
+          "submission_date"
+        ]
+      },
+      "toc": false,
+      "numbering": {
+        "preliminary": "lowerRoman",
+        "main": "decimal"
+      },
+      "references": {
+        "enabled": true,
+        "heading": "References",
+        "hanging_cm": 1.0,
+        "line_spacing": 1.0
+      }
+    }
+  }
+]

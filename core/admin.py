@@ -10,10 +10,10 @@ admin.site.index_title = 'Templates, orders & pilot settings'
 
 @admin.register(AcademicTemplate)
 class TemplateAdmin(admin.ModelAdmin):
-    list_display = ['name','institution','department','version','review_status','is_sample']
-    list_filter = ['review_status','is_sample']
-    search_fields = ['name','institution','department']
-    readonly_fields = ['download_source']
+    list_display = ['name','category','institution','department','version','review_status','is_general','is_sample']
+    list_filter = ['review_status','is_general','is_sample','category']
+    search_fields = ['name','institution','department','description']
+    readonly_fields = ['download_source','catalog_key']
     def download_source(self, obj):
         if obj and obj.source_guideline:
             return format_html('<a href="{}">Download attached source guideline</a>',reverse('guideline_download',args=[obj.pk]))

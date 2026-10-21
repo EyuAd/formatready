@@ -152,3 +152,7 @@ qa/                     source design and synthetic browser evidence
 ```
 
 The implementation uses the [Django deployment guidance](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/), [python-docx document API](https://python-docx.readthedocs.io/en/stable/), and the [Bootstrap Icons library](https://icons.getbootstrap.com/). Core formatting modifies OOXML package parts directly to retain relationships. Inter's license and Bootstrap Icons' license are included beside their assets.
+
+## Template library
+
+The library includes 30 general-purpose templates with Word starters, abbreviated filled examples and matching PDF previews. Run `python manage.py seed_catalog` after migrations. See [template-library.md](docs/template-library.md) for maintenance and asset regeneration.

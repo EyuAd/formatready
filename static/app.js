@@ -117,7 +117,7 @@ if (fileInput && dropzone) {
         const selected = templates[templateSelect.value];
         if (!selected)
             return;
-        requiredElement('#template-label').textContent = selected.sample ? 'Sample template — not university approved.' : 'Reviewed from administrator-supplied guidelines.';
+        requiredElement('#template-label').textContent = selected.label;
         requiredElement('#rules-link').href = selected.url;
         const title = document.getElementById('selected-template-name');
         if (title)

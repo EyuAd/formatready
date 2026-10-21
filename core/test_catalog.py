@@ -1,0 +1,103 @@
+import io
+from copy import deepcopy
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.management import call_command
+from django.test import TestCase, SimpleTestCase
+from django.contrib.auth.models import User
+from django.urls import reverse
+from core.catalog import entries
+from core.engine import inspect, package, xml, NS
+from core.models import AcademicTemplate
+from core.rules import validate_rules
+
+
+class CatalogAssetTests(SimpleTestCase):
+    def test_all_thirty_templates_have_valid_rules_and_matching_downloads(self):
+        self.assertEqual(len(entries()), 30)
+        self.assertEqual(len({e['key'] for e in entries()}), 30)
+        for entry in entries():
+            with self.subTest(template=entry['key']):
+                validate_rules(entry['rules'])
+                root = settings.BASE_DIR / 'static/catalog/v1' / entry['key']
+                for kind in ('starter', 'example'):
+                    path = root / f'{kind}.docx'
+                    self.assertFalse(inspect(path)['blocked'])
+                    parts = package(path)
+                    doc = xml(parts['word/document.xml'])
+                    text = ' '.join(doc.xpath('//w:t/text()', namespaces=NS))
+                    for section in entry['sections']:
+                        self.assertIn(section['heading'], text)
+                        if kind == 'example':
+                            self.assertIn(section['example'], text)
+                    widths = doc.xpath('//w:sectPr/w:pgSz/@w:w', namespaces=NS)
+                    self.assertEqual(widths[-1], '11906' if entry['rules']['page']['size'] == 'A4' else '12240')
+                self.assertTrue((root / 'example.pdf').read_bytes().startswith(b'%PDF-'))
+                self.assertTrue((root / 'preview.jpg').read_bytes().startswith(b'\xff\xd8'))
+
+
+class CatalogTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_catalog', stdout=io.StringIO())
+        cls.draft = AcademicTemplate.objects.create(name='Private draft', review_status='draft')
+
+    def test_seed_is_idempotent_and_preserves_admin_edits(self):
+        template = AcademicTemplate.objects.get(catalog_key='lab-report')
+        template.description = 'Administrator description'
+        template.review_status = 'disabled'
+        template.save()
+        call_command('seed_catalog', stdout=io.StringIO())
+        template.refresh_from_db()
+        self.assertEqual(AcademicTemplate.objects.filter(is_general=True).count(), 30)
+        self.assertEqual(template.description, 'Administrator description')
+        self.assertEqual(template.review_status, 'disabled')
+
+    def test_search_filters_and_pagination(self):
+        response = self.client.get(reverse('templates'))
+        self.assertEqual(response.context['page_obj'].paginator.count, 30)
+        self.assertEqual(len(response.context['templates']), 9)
+        self.assertNotContains(response, 'Private draft')
+        response = self.client.get(reverse('templates'), {'q': 'paper', 'paper': 'Letter', 'institution': 'general'})
+        self.assertEqual({t.catalog_key for t in response.context['templates']}, {'research-paper', 'conference-paper'})
+        response = self.client.get(reverse('templates'), {'category': 'Professional practice', 'paper': 'A4'})
+        self.assertEqual(response.context['page_obj'].paginator.count, 5)
+        response = self.client.get(reverse('templates'), {'q': 'zz-unmatched'})
+        self.assertContains(response, 'No templates match these filters')
+        response = self.client.get(reverse('templates'), {'page': 'not-a-page'})
+        self.assertEqual(response.context['page_obj'].number, 1)
+        response = self.client.get(reverse('templates'), {'institution': 'general', 'page': 2})
+        self.assertContains(response, 'institution=general&amp;page=3')
+
+    def test_institution_department_filters_do_not_expose_drafts(self):
+        AcademicTemplate.objects.create(name='Local rules', institution='Example University', department='Physics', review_status='reviewed')
+        response = self.client.get(reverse('templates'), {'institution': 'Example University', 'department': 'Physics'})
+        self.assertEqual(response.context['page_obj'].paginator.count, 1)
+        self.assertContains(response, 'Local rules')
+        self.assertEqual(self.client.get(reverse('template', args=[self.draft.pk])).status_code, 404)
+
+    def test_detail_and_upload_labels_are_truthful(self):
+        template = AcademicTemplate.objects.get(catalog_key='undergraduate-thesis')
+        response = self.client.get(reverse('template', args=[template.pk]))
+        self.assertContains(response, 'Download Word starter')
+        self.assertContains(response, 'fictional scenarios')
+        user = User.objects.create_user('catalog-user', password='test-only-password')
+        self.client.force_login(user)
+        response = self.client.get(reverse('new_order'), {'template': template.pk})
+        self.assertEqual(response.context['template'], template)
+        self.assertContains(response, 'General-purpose')
+        self.assertNotContains(response, 'Reviewed from administrator-supplied guidelines.')
+        self.assertTrue(template.snapshot()['is_general'])
+
+    def test_rules_edits_hide_stale_assets_and_institutional_validation_remains(self):
+        template = AcademicTemplate.objects.get(catalog_key='lab-report')
+        self.assertIsNotNone(template.catalog_assets)
+        template.rules = deepcopy(template.rules)
+        template.rules['body']['size_pt'] = 13
+        self.assertIsNone(template.catalog_assets)
+        template.institution = 'Unverified University'
+        with self.assertRaises(ValidationError):
+            template.full_clean()
+        template.is_general = False
+        with self.assertRaises(ValidationError):
+            template.full_clean()

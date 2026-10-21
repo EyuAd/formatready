@@ -15,6 +15,10 @@ class AcademicTemplate(models.Model):
     version = models.CharField(max_length=30, default='1.0')
     review_status = models.CharField(max_length=16, choices=[('draft','Draft'),('reviewed','Reviewed'),('disabled','Disabled')], default='draft')
     is_sample = models.BooleanField(default=False)
+    is_general = models.BooleanField(default=False)
+    catalog_key = models.SlugField(max_length=80, unique=True, null=True, blank=True, editable=False)
+    category = models.CharField(max_length=60, blank=True)
+    description = models.TextField(blank=True)
     source_guideline = models.FileField(upload_to=guideline_path, blank=True)
     source_notes = models.TextField(blank=True)
     rules = models.JSONField(default=sample_rules, validators=[validate_rules])
@@ -25,11 +29,24 @@ class AcademicTemplate(models.Model):
         validate_rules(self.rules)
         if self.source_guideline and self.source_guideline.size > 20 * 1024 * 1024:
             raise ValidationError('Source guidelines must be no larger than 20 MB.')
-        if self.review_status == 'reviewed' and not self.is_sample and (not self.source_guideline or not self.institution):
+        if self.is_general and (self.institution or self.is_sample):
+            raise ValidationError('General-purpose templates cannot claim an institution or be demonstration templates.')
+        if self.review_status == 'reviewed' and not (self.is_sample or self.is_general) and (not self.source_guideline or not self.institution):
             raise ValidationError('Reviewed institutional templates need an institution and an attached source guideline.')
     def snapshot(self):
         return {'name': self.name, 'institution': self.institution, 'department': self.department,
-                'version': self.version, 'is_sample': self.is_sample, 'rules': self.rules, 'document_types': self.document_types}
+                'version': self.version, 'is_sample': self.is_sample, 'is_general': self.is_general, 'rules': self.rules, 'document_types': self.document_types}
+    @property
+    def label(self):
+        if self.is_sample:
+            return 'Demonstration template — not university approved.'
+        if self.is_general:
+            return 'General-purpose — check your department’s requirements.'
+        return 'Reviewed from administrator-supplied guidelines.'
+    @property
+    def catalog_assets(self):
+        from .catalog import assets_for
+        return assets_for(self)
     def __str__(self):
         return f'{self.name} · v{self.version}'
 

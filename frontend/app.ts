@@ -1,6 +1,6 @@
 // Generated as static/app.js by npm run build. Edit this TypeScript source.
 type PreparedUpload = { redirect: string } | { intent: string; capability: string };
-type TemplateSummary = { sample: boolean; name: string; url: string };
+type TemplateSummary = { label: string; name: string; url: string };
 type DocumentStatus = { status: string; payment: string };
 
 function requiredElement<T extends HTMLElement>(selector: string): T {
@@ -97,7 +97,7 @@ if (fileInput && dropzone) {
     resetUpload();
     const selected = templates[templateSelect.value];
     if (!selected) return;
-    requiredElement<HTMLElement>('#template-label').textContent = selected.sample ? 'Sample template — not university approved.' : 'Reviewed from administrator-supplied guidelines.';
+    requiredElement<HTMLElement>('#template-label').textContent = selected.label;
     requiredElement<HTMLAnchorElement>('#rules-link').href = selected.url;
     const title = document.getElementById('selected-template-name');
     if (title) title.textContent = selected.name;

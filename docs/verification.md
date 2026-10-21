@@ -53,3 +53,12 @@ Production URL: https://formatready.vercel.app. Application release: `b5fa4998ad
 - Email verification, password-reset email, automated refunds, bank callbacks and full manual editing are not included.
 
 These limits are deliberately visible in the app or operations documentation. They are not represented as verified production behavior.
+
+## General-purpose template library — 21 October 2026
+
+- Added 30 original catalog entries across eight categories, with 60 editable Word files, 30 matching PDF previews and 30 first-page thumbnails. All examples are abbreviated and synthetic.
+- Rendered every Word file using the standard document renderer with LibreOffice and Poppler. Reviewed all pages and corrected title borders, typography and pagination. Final starter and example files each occupy one page; they illustrate structure rather than full submissions. Native Microsoft Word pagination remains unverified.
+- Search, combined filters, invalid pages, pagination, draft visibility, institutional validation, idempotent seeding, edited-rule preview suppression and selected-template labels are covered by six new tests. The complete Django suite passes 37 tests; both TypeScript grant tests and the TypeScript build pass.
+- A hosted Laboratory report order passed queue delivery, heading confirmation, formatting and PNG/PDF preview generation. Unpaid downloads returned 403 and anonymous access required sign-in.
+- Preview database migration and seeding succeeded. Production schema migration is additive; catalog rows are published after the code and assets deploy.
+- The library is maintained through the existing Django administration. Seeding preserves administrator edits and disabled records. Student upload/result privacy is unchanged.

@@ -1,6 +1,7 @@
 """HTTP acceptance test using only synthetic data and public application routes."""
 import argparse
 import hashlib
+import html as html_module
 import http.cookiejar
 import json
 import re
@@ -58,6 +59,7 @@ def main():
     parser.add_argument('--url',required=True)
     parser.add_argument('--production',action='store_true')
     parser.add_argument('--large',action='store_true')
+    parser.add_argument('--template-name',help='Exact template name to exercise instead of the first available template')
     args=parser.parse_args()
     oidc=None if args.production else dotenv_values(ROOT/'.env.vercel.local').get('VERCEL_OIDC_TOKEN')
     client=Client(args.url,oidc)
@@ -70,6 +72,11 @@ def main():
     csrf=re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"',html).group(1)
     key=re.search(r'name="submission_key" value="([^"]+)"',html).group(1)
     template=re.search(r'<option value="([0-9]+)"',html).group(1)
+    if args.template_name:
+        options=re.findall(r'<option value="([0-9]+)"[^>]*>(.*?)</option>',html,re.S)
+        matches=[value for value,label in options if html_module.unescape(label).split(' · v')[0]==args.template_name]
+        assert len(matches)==1, 'Requested template must be uniquely available'
+        template=matches[0]
     if args.large:
         content=(ROOT/'.vercel/large-upload.docx').read_bytes()
         status,_,body=client.request('/uploads/prepare/',{'submission_key':key,'template':template,'name':'synthetic-large.docx','size':len(content)},True,csrf)

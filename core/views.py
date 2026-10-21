@@ -13,6 +13,7 @@ from django.contrib.auth.views import LoginView
 from django.contrib.auth.models import User
 from django.db import transaction, IntegrityError
 from django.db.models import Q, Sum
+from django.core.paginator import Paginator
 from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -45,7 +46,36 @@ def signup(request):
     return render(request, 'registration/signup.html', {'form':form})
 
 def templates_list(request):
-    return render(request, 'templates.html', {'templates':AcademicTemplate.objects.filter(review_status='reviewed')})
+    return template_gallery(request, AcademicTemplate.objects.filter(review_status='reviewed'))
+
+def template_gallery(request, available, manage=False):
+    filters = {key: request.GET.get(key, '').strip()[:160] for key in ('q', 'category', 'institution', 'department', 'paper')}
+    templates = available
+    if filters['q']:
+        templates = templates.filter(Q(name__icontains=filters['q']) | Q(description__icontains=filters['q']) |
+                                     Q(institution__icontains=filters['q']) | Q(department__icontains=filters['q']) |
+                                     Q(document_types__icontains=filters['q']))
+    if filters['category']:
+        templates = templates.filter(category=filters['category'])
+    if filters['institution'] == 'general':
+        templates = templates.filter(is_general=True)
+    elif filters['institution']:
+        templates = templates.filter(institution=filters['institution'])
+    if filters['department']:
+        templates = templates.filter(department=filters['department'])
+    if filters['paper']:
+        templates = templates.filter(rules__page__size=filters['paper'])
+    page = Paginator(templates.order_by('is_sample', 'name', 'pk'), 9).get_page(request.GET.get('page'))
+    query = request.GET.copy()
+    query.pop('page', None)
+    def choices(field):
+        return available.exclude(**{field: ''}).order_by(field).values_list(field, flat=True).distinct()
+    return render(request, 'templates.html', {
+        'templates': page, 'page_obj': page, 'filters': filters, 'filter_query': query.urlencode(),
+        'categories': choices('category'), 'institutions': choices('institution'),
+        'departments': choices('department'), 'total_templates': available.count(),
+        'has_general': available.filter(is_general=True).exists(), 'manage_templates': manage,
+    })
 
 def template_detail(request, pk):
     template = get_object_or_404(AcademicTemplate, pk=pk, review_status='reviewed')
@@ -115,7 +145,7 @@ def new_order(request):
         template = form.fields['template'].queryset.filter(pk=selected).first() or template
         if not form.is_bound:
             form.initial['template'] = template
-    template_data = {str(t.pk): {'sample':t.is_sample, 'name':t.name, 'url':f'/templates/{t.pk}/'} for t in form.fields['template'].queryset}
+    template_data = {str(t.pk): {'label':t.label, 'name':t.name, 'url':f'/templates/{t.pk}/'} for t in form.fields['template'].queryset}
     return render(request, 'upload.html', {'form':form,'template':template,'template_data':template_data,'step':1,'direct_upload':settings.USE_BLOB})
 
 def owned(request, pk):
@@ -322,7 +352,7 @@ def staff_payments(request, selected_order=None):
 
 @permission_required('core.view_academictemplate', raise_exception=True)
 def staff_templates(request):
-    return render(request, 'templates.html', {'templates':AcademicTemplate.objects.all(), 'manage_templates':True})
+    return template_gallery(request, AcademicTemplate.objects.all(), manage=True)
 
 @permission_required('core.view_academictemplate', raise_exception=True)
 def staff_template(request, pk):
