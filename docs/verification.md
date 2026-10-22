@@ -62,3 +62,12 @@ These limits are deliberately visible in the app or operations documentation. Th
 - A hosted Laboratory report order passed queue delivery, heading confirmation, formatting and PNG/PDF preview generation. Unpaid downloads returned 403 and anonymous access required sign-in.
 - Preview database migration and seeding succeeded. Production schema migration is additive; catalog rows are published after the code and assets deploy.
 - The library is maintained through the existing Django administration. Seeding preserves administrator edits and disabled records. Student upload/result privacy is unchanged.
+
+### Production release checks — 22 October 2026
+
+- Published all 30 general-purpose records after the production code/assets were ready. The existing demonstration template remains available separately (31 total entries).
+- Verified SHA-256 equality for all 120 public production catalog files against the inspected local files.
+- Completed a production Laboratory report order through queue processing, heading review, DOCX/PDF preview, unpaid/anonymous access denial, demonstration payment approval, signed Word/PDF downloads and deletion. No real payment was made.
+- In-app browser checks passed at desktop width 1440 and mobile width 390 with no horizontal overflow. Search/combined filters, detail navigation, template preselection and TypeScript label changes work. All nine visible gallery thumbnails loaded. A mobile preview-icon sizing issue was corrected and rechecked at 18 by 18 pixels. No browser errors or warnings were reported.
+- Native browser download-event observation timed out; inbound file delivery was instead confirmed by the production HTTP checks above.
+- Evidence: `qa/catalog-desktop.jpg`, `qa/catalog-mobile.jpg`, `qa/catalog-detail-desktop.jpg` and `qa/catalog-detail-mobile.jpg`.
