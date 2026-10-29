@@ -3,6 +3,8 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+CATALOG_VERSION = '1.1'
+
 
 @lru_cache(maxsize=1)
 def entries():
@@ -16,7 +18,7 @@ def entry_for(key):
 def assets_for(template):
     entry = entry_for(template.catalog_key)
     # Edited formatting rules must not silently retain an outdated preview.
-    if not entry or not template.is_general or template.version != '1.0' or template.rules != entry['rules']:
+    if not entry or not template.is_general or template.version != CATALOG_VERSION or template.rules != entry['rules']:
         return None
     root = f"catalog/v1/{entry['key']}/"
     return {name: root + filename for name, filename in {

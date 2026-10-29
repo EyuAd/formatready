@@ -68,22 +68,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -166,22 +169,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -264,22 +270,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -362,22 +371,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -459,22 +471,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -556,22 +571,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -653,22 +671,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -750,22 +771,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -847,22 +871,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -944,22 +971,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -1041,22 +1071,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -1138,22 +1171,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -1235,22 +1271,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -1332,22 +1371,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -1429,22 +1471,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -1526,22 +1571,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -1623,22 +1671,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -1721,22 +1772,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -1818,22 +1872,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -1915,22 +1972,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -2012,22 +2072,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -2109,22 +2172,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -2206,22 +2272,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -2303,22 +2372,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -2400,22 +2472,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -2497,22 +2572,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -2594,22 +2672,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -2691,22 +2772,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -2788,22 +2872,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"
@@ -2885,22 +2972,25 @@
         }
       },
       "cover": {
-        "enabled": false,
+        "enabled": true,
         "required_fields": [
+          "university",
           "title",
           "student_name"
         ],
         "fields": [
+          "university",
+          "faculty",
+          "department",
+          "programme",
+          "title",
           "student_name",
           "student_id",
-          "university",
-          "department",
-          "title",
           "supervisor",
           "submission_date"
         ]
       },
-      "toc": false,
+      "toc": true,
       "numbering": {
         "preliminary": "lowerRoman",
         "main": "decimal"

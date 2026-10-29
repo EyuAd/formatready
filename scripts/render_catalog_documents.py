@@ -22,6 +22,9 @@ def main():
         pages = list(output.glob('page-*.png'))
         if not pages:
             raise RuntimeError(f'No rendered pages for {path.name}')
+        if len(pages) != 3:
+            raise RuntimeError(f'{path.parent.name}/{path.stem}: expected cover, contents and one body page. '
+                               'Review pagination and rebuild the TOC cache before publishing.')
         manifest[f'{path.parent.name}/{path.stem}'] = len(pages)
         if path.stem == 'example':
             (path.parent / 'example.pdf').write_bytes((output / 'example.pdf').read_bytes())

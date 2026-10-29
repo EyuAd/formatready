@@ -71,3 +71,13 @@ These limits are deliberately visible in the app or operations documentation. Th
 - In-app browser checks passed at desktop width 1440 and mobile width 390 with no horizontal overflow. Search/combined filters, detail navigation, template preselection and TypeScript label changes work. All nine visible gallery thumbnails loaded. A mobile preview-icon sizing issue was corrected and rechecked at 18 by 18 pixels. No browser errors or warnings were reported.
 - Native browser download-event observation timed out; inbound file delivery was instead confirmed by the production HTTP checks above.
 - Evidence: `qa/catalog-desktop.jpg`, `qa/catalog-mobile.jpg`, `qa/catalog-detail-desktop.jpg` and `qa/catalog-detail-mobile.jpg`.
+
+
+## Institution covers and contents — 28 October 2026
+
+- Catalog version 1.1 adds editable institution, school/faculty, department, programme, title, student name, registration number, supervisor and submission date to all 30 starters and examples. Examples use a fictional institution and people.
+- Each of the 60 DOCX files has a separate cover, a linked Word TOC field with a populated cache, and an abbreviated body. Preliminary numbering is Roman; the body restarts at 1. Users must update the entire TOC after editing in Word.
+- Rendered all 60 final documents with the standard document renderer in the existing isolated LibreOffice/Poppler snapshot. Retrieved the exact emitted PDFs, rasterized them locally with PDFium and reviewed all 180 pages. A final correction to OOXML bookmark ordering produced zero changed page images across all 180 pages.
+- Regenerated the 30 PDF previews and proportional cover thumbnails. Each preview contains three pages, with all body headings listed in the contents. The regeneration script rejects a different page count until the contents cache is reviewed.
+- All 39 Django tests pass, including catalog asset structure, institution fields, required institution validation, internal contents links and an upgrade that preserves administrator edits and disabled status. Historical order snapshots are unchanged. Migration checks and Git whitespace checks pass.
+- Native Microsoft Word pagination remains unverified; Word fields can be refreshed using Update Field, then Update entire table.

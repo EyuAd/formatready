@@ -114,7 +114,7 @@ def main():
         raise AssertionError('Queue did not complete before deadline')
     wait_for('headings')
     html=client.page(order_path+'headings/')
-    values={'title':'Hosted acceptance test','student_name':'Synthetic Student','confirm_headings':'on'}
+    values={'title':'Hosted acceptance test','student_name':'Synthetic Student','university':'Example Institute QA','faculty':'Example School','department':'Example Department','programme':'Example Programme','student_id':'QA/001','supervisor':'Example Supervisor','submission_date':'2026-10-24','confirm_headings':'on'}
     for name,options in re.findall(r'<select name="(heading_[^"]+)"[^>]*>(.*?)</select>',html,re.S):
         values[name]=re.search(r'<option value="([0-9])"[^>]*selected',options).group(1)
     status,_,_=client.form(order_path+'headings/',values)

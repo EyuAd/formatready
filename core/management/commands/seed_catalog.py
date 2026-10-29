@@ -1,11 +1,11 @@
 from django.core.management.base import BaseCommand
 from django.db import transaction
-from core.catalog import entries
+from core.catalog import entries, CATALOG_VERSION
 from core.models import AcademicTemplate
 
 
 class Command(BaseCommand):
-    help = 'Add the version 1 general-purpose catalog; preserve existing administrator edits.'
+    help = 'Add the current general-purpose catalog; preserve existing administrator edits.'
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -16,7 +16,7 @@ class Command(BaseCommand):
             template = AcademicTemplate(
                 catalog_key=entry['key'], name=entry['name'], category=entry['category'],
                 description=entry['description'], document_types=[entry['name']],
-                is_general=True, review_status='reviewed', version='1.0', rules=entry['rules'],
+                is_general=True, review_status='reviewed', version=CATALOG_VERSION, rules=entry['rules'],
                 source_notes='Original FormatReady general-purpose layout. Synthetic, abbreviated example; not institutional guidance.',
             )
             template.full_clean()

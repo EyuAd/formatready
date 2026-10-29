@@ -1,8 +1,9 @@
 from copy import deepcopy
 from django.core.exceptions import ValidationError
 
-COVER_FIELDS = {'student_name': 'Student name', 'student_id': 'Student ID', 'university': 'University',
-                'department': 'Department', 'title': 'Document title', 'supervisor': 'Supervisor', 'submission_date': 'Submission date'}
+COVER_FIELDS = {'student_name': 'Student name', 'student_id': 'Student ID / registration number', 'university': 'Institution name',
+                'faculty': 'School / faculty', 'department': 'Department', 'programme': 'Programme / course',
+                'title': 'Document title', 'supervisor': 'Supervisor', 'submission_date': 'Submission date'}
 SAMPLE_RULES = {
     'page': {'size': 'A4', 'margins_cm': {'top': 2.5, 'bottom': 2.5, 'left': 3, 'right': 2.5}},
     'body': {'font': 'Times New Roman', 'size_pt': 12, 'line_spacing': 1.5, 'space_before_pt': 0,

@@ -155,4 +155,4 @@ The implementation uses the [Django deployment guidance](https://docs.djangoproj
 
 ## Template library
 
-The library includes 30 general-purpose templates with Word starters, abbreviated filled examples and matching PDF previews. Run `python manage.py seed_catalog` after migrations. See [template-library.md](docs/template-library.md) for maintenance and asset regeneration.
+The library includes 30 general-purpose templates with Word starters, abbreviated filled examples and matching PDF previews. Version 1.1 adds editable institution cover pages and linked Word contents pages to every catalog download. Run `python manage.py seed_catalog` after migrations. See [template-library.md](docs/template-library.md) for maintenance and asset regeneration.
