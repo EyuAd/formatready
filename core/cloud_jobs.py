@@ -21,7 +21,8 @@ def process_cloud_order(order):
         if hashlib.sha256(original).hexdigest() != order.original_sha256:
             raise ValueError('Original integrity mismatch')
         payload = {'phase': order.phase, 'rules': order.template_snapshot['rules'],
-                   'headings': order.heading_map, 'cover': order.cover_data}
+                   'headings': order.heading_map, 'cover': order.cover_data,
+                   'logo_png': order.template_snapshot.get('logo_png', '')}
         with create_sandbox(source=SnapshotSource(snapshot_id=settings.SANDBOX_SNAPSHOT_ID),
                             resources=SandboxResources(vcpus=1), region='fra1',
                             network_policy=NetworkPolicy.deny_all(), persistent=False,

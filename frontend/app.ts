@@ -206,6 +206,60 @@ if (previewWorkspace) {
   });
   if (pages.length) selectPage(0);
 }
+const templateBuilder = document.querySelector<HTMLFormElement>('[data-template-builder]');
+if (templateBuilder) {
+  const builder = templateBuilder;
+  const paper = builder.querySelector<HTMLElement>('[data-builder-paper]');
+  const logo = builder.querySelector<HTMLImageElement>('[data-builder-logo]');
+  const logoInput = builder.querySelector<HTMLInputElement>('[name="logo"]');
+  const logoError = builder.querySelector<HTMLElement>('[data-logo-error]');
+  const savedLogo = logo?.getAttribute('src') || '';
+  let logoUrl = '';
+  const input = (name: string): HTMLInputElement | HTMLSelectElement | null => builder.querySelector(`[name="${name}"]`);
+  const checked = (name: string): boolean => (input(name) as HTMLInputElement | null)?.checked || false;
+  const optional = (name: string): boolean => Boolean(builder.querySelector<HTMLInputElement>(`[name="optional_cover_fields"][value="${name}"]`)?.checked);
+  function updateCover(): void {
+    const enabled = checked('cover_enabled');
+    if (paper) {
+      paper.hidden = !enabled;
+      paper.style.fontFamily = input('font')?.value || 'Times New Roman';
+      paper.style.aspectRatio = input('page_size')?.value === 'Letter' ? '8.5 / 11' : '210 / 297';
+    }
+    const disabled = builder.querySelector<HTMLElement>('[data-cover-disabled]');
+    if (disabled) disabled.hidden = enabled;
+    builder.querySelectorAll<HTMLElement>('[data-preview-text]').forEach(element => {
+      const name = element.dataset.previewText || '';
+      const value = input(name)?.value.trim();
+      const fallback: Record<string, string> = {institution: 'Institution name', document_title: 'Your document title', student_name: 'Student name'};
+      element.textContent = value || fallback[name] || '';
+      element.hidden = name in fallback ? false : !optional(name) || !value;
+    });
+    const date = builder.querySelector<HTMLElement>('[data-preview-date]');
+    if (date) date.hidden = !optional('submission_date');
+    if (logo) {
+      const source = logoUrl || (checked('remove_logo') ? '' : savedLogo);
+      logo.hidden = !source;
+      if (source) logo.src = source;
+      else logo.removeAttribute('src');
+    }
+  }
+  logoInput?.addEventListener('change', () => {
+    if (logoUrl) URL.revokeObjectURL(logoUrl);
+    logoUrl = '';
+    const file = logoInput.files?.[0];
+    const valid = !file || ['image/png', 'image/jpeg'].includes(file.type) && file.size <= 2 * 1024 * 1024;
+    if (logoError) {
+      logoError.hidden = valid;
+      logoError.textContent = valid ? '' : 'Choose a PNG or JPEG logo up to 2 MB.';
+    }
+    if (file && valid) logoUrl = URL.createObjectURL(file);
+    updateCover();
+  });
+  builder.addEventListener('input', updateCover);
+  builder.addEventListener('change', updateCover);
+  window.addEventListener('pagehide', () => { if (logoUrl) URL.revokeObjectURL(logoUrl); });
+  updateCover();
+}
 const polling = document.querySelector<HTMLElement>('[data-poll], [data-payment-poll]');
 if (polling) {
   const element = polling;

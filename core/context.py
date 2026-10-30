@@ -5,7 +5,7 @@ def site_context(request):
     route = request.resolver_match.url_name if request.resolver_match else ''
     staff_mode = request.path.startswith('/staff/')
     items = [('Overview', 'home', 'overview'), ('My documents', 'file', 'documents'),
-             ('Templates', 'template', 'templates'), ('Help', 'help', 'help'), ('Account', 'user', 'account')]
+             ('Templates', 'template', 'templates'), ('My templates', 'template', 'personal_templates'), ('Help', 'help', 'help'), ('Account', 'user', 'account')]
     if staff_mode:
         items = [('Overview', 'home', 'staff_dashboard'), ('Documents', 'file', 'staff_documents'),
                  ('Payments', 'card', 'staff_payments'), ('Templates', 'template', 'staff_templates'),
@@ -16,7 +16,8 @@ def site_context(request):
         items = [item for item in items if request.user.has_perm(permissions.get(item[2], 'core.view_order'))]
     active = {'new_order':'documents', 'order':'documents', 'headings':'documents',
               'payment':'documents', 'delete':'documents', 'template':'templates',
-              'verify':'staff_payments', 'staff_template':'staff_templates'}.get(route, route)
+              'verify':'staff_payments', 'staff_template':'staff_templates',
+              'template_create':'personal_templates', 'template_edit':'personal_templates'}.get(route, route)
     return {'pilot': PilotSettings.current(), 'staff_mode': staff_mode,
             'navigation': [{'label':label, 'icon':icon, 'url':reverse(name), 'active':name == active}
                            for label,icon,name in items]}

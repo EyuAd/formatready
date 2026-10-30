@@ -72,7 +72,8 @@ def process_order(order):
         if hashlib.sha256(source.read_bytes()).hexdigest() != order.original_sha256:
             raise RuntimeError('Source integrity mismatch')
         shutil.copyfile(source, work/'input.docx')
-        payload = {'phase':order.phase, 'rules':order.template_snapshot['rules'], 'headings':order.heading_map, 'cover':order.cover_data}
+        payload = {'phase':order.phase, 'rules':order.template_snapshot['rules'], 'headings':order.heading_map, 'cover':order.cover_data,
+                   'logo_png': order.template_snapshot.get('logo_png', '')}
         (work/'request.json').write_text(json.dumps(payload, ensure_ascii=False), encoding='utf-8')
         if settings.DOCUMENT_SANDBOX == 'docker':
             # Work directory contains only this order, never the DB, credentials or other uploads.

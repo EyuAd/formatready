@@ -4,6 +4,7 @@ No network, Office automation, macros or reconstruction of document content.
 All archive/XML input is treated as untrusted, including uploaded templates.
 """
 import hashlib
+import struct
 import re
 import zipfile
 import posixpath
@@ -253,7 +254,37 @@ def content_fingerprint(root):
             root.xpath('//@r:embed | //@r:id | //@r:link', namespaces=NS),
             root.xpath('//w:instrText/text()', namespaces=NS))
 
-def format_document(source, output, rules, heading_map, cover):
+def cover_logo(parts, root, rels, types, logo):
+    """Embed a normalized PNG without reserializing any original package parts."""
+    if len(logo) > 96 * 1024 or len(logo) < 32 or logo[:8] != b'\x89PNG\r\n\x1a\n' or logo[12:16] != b'IHDR':
+        raise DocumentError('The institution logo is not a supported PNG.')
+    width, height = struct.unpack('>II', logo[16:24])
+    if not (1 <= width <= 384 and 1 <= height <= 384):
+        raise DocumentError('The institution logo exceeds the supported dimensions.')
+    number = 1
+    while f'word/media/formatready-logo-{number}.png' in parts or any(r.get('Id') == f'rIdFormatReadyLogo{number}' for r in rels):
+        number += 1
+    name = f'word/media/formatready-logo-{number}.png'
+    rid = f'rIdFormatReadyLogo{number}'
+    parts[name] = logo
+    E.SubElement(rels, '{' + PKG + '}Relationship', Id=rid, Type=R + '/image', Target=name.removeprefix('word/'))
+    E.SubElement(types, '{' + CT + '}Override', PartName='/' + name, ContentType='image/png')
+    extent = 900000  # 2.5 cm bounding box, preserving the original aspect ratio.
+    cx, cy = round(extent * width / max(width, height)), round(extent * height / max(width, height))
+    drawing_id = max([0] + [int(v) for v in root.xpath('//*[local-name()="docPr"]/@id') if v.isdigit()]) + 1
+    return xml(f'''<w:p xmlns:w="{W}" xmlns:r="{R}" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+      <w:pPr><w:spacing w:after="240"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx}" cy="{cy}"/>
+      <wp:docPr id="{drawing_id}" name="Institution logo" descr="Institution logo"/>
+      <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+      <a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic>
+      <pic:nvPicPr><pic:cNvPr id="0" name="Institution logo"/><pic:cNvPicPr/></pic:nvPicPr>
+      <pic:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+      <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+      </pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>'''.encode())
+
+
+def format_document(source, output, rules, heading_map, cover, logo=b''):
     parts = package(source)
     inspection = inspect(source)
     if inspection['blocked']:
@@ -293,8 +324,13 @@ def format_document(source, output, rules, heading_map, cover):
     section_nodes = root.findall('.//' + q('sectPr'))
     if not section_nodes:
         section_nodes = [el('sectPr')]; body.append(section_nodes[0])
+    relpath = 'word/_rels/document.xml.rels'
+    rels = xml(parts[relpath]) if relpath in parts else E.Element('{' + PKG + '}Relationships', nsmap={None: PKG})
+    types = xml(parts['[Content_Types].xml'])
     cover_nodes = []
     if rules['cover']['enabled']:
+        if logo:
+            cover_nodes.append(cover_logo(parts, root, rels, types, logo))
         for key in rules['cover']['fields']:
             value = cover.get(key, '').strip()
             if value:
@@ -315,9 +351,6 @@ def format_document(source, output, rules, heading_map, cover):
         for index, node in enumerate(cover_nodes):
             body.insert(index, node)
         section_nodes.insert(0, preliminary)
-    relpath = 'word/_rels/document.xml.rels'
-    rels = xml(parts[relpath]) if relpath in parts else E.Element('{' + PKG + '}Relationships', nsmap={None: PKG})
-    types = xml(parts['[Content_Types].xml'])
     added_footers = 0
     for index, section in enumerate(section_nodes):
         page = rules['page']; size = (11906,16838) if page['size']=='A4' else (12240,15840)

@@ -46,7 +46,7 @@ def signup(request):
     return render(request, 'registration/signup.html', {'form':form})
 
 def templates_list(request):
-    return template_gallery(request, AcademicTemplate.objects.filter(review_status='reviewed'))
+    return template_gallery(request, AcademicTemplate.objects.filter(review_status='reviewed', owner__isnull=True))
 
 def template_gallery(request, available, manage=False):
     filters = {key: request.GET.get(key, '').strip()[:160] for key in ('q', 'category', 'institution', 'department', 'paper')}
@@ -78,12 +78,12 @@ def template_gallery(request, available, manage=False):
     })
 
 def template_detail(request, pk):
-    template = get_object_or_404(AcademicTemplate, pk=pk, review_status='reviewed')
+    template = get_object_or_404(AcademicTemplate.available_to(request.user), pk=pk)
     return render(request, 'template_detail.html', {'template':template, 'rules':template.rules})
 
 @login_required
 def new_order(request):
-    form = UploadForm(request.POST or None, request.FILES or None, initial={'submission_key':uuid.uuid4()})
+    form = UploadForm(request.POST or None, request.FILES or None, user=request.user, initial={'submission_key':uuid.uuid4()})
     if request.method == 'POST' and form.is_valid():
         # A browser double submission returns the existing order without another charge.
         existing = Order.objects.filter(submission_key=form.cleaned_data['submission_key']).first()
@@ -205,7 +205,8 @@ def headings(request, pk):
     order = owned(request, pk)
     if order.status != 'headings' or order.expires_at <= timezone.now():
         return redirect('order', pk=pk)
-    form = CoverForm(request.POST or None, rules=order.template_snapshot['rules'], initial=order.cover_data)
+    form = CoverForm(request.POST or None, rules=order.template_snapshot['rules'],
+                     initial={**order.template_snapshot.get('cover_defaults', {}), **order.cover_data})
     rows = order.inspection.get('headings', [])
     heading_map = {row['index']: str(row['level']) for row in rows}
     if request.method == 'POST' and form.is_valid():

@@ -1,5 +1,6 @@
 """Credential-free child process. Production runs this in a networkless container."""
 import json
+import base64
 import os
 import shutil
 import subprocess
@@ -14,7 +15,8 @@ def run(job_dir):
             result = {'ok': True, 'inspection': inspect(job_dir / 'input.docx')}
         else:
             result = {'ok': True, 'result': format_document(job_dir / 'input.docx', job_dir / 'formatted.docx',
-                config['rules'], config['headings'], config['cover'])}
+                config['rules'], config['headings'], config['cover'],
+                logo=base64.b64decode(config.get('logo_png', ''), validate=True))}
             # Local mode never starts an Office converter. Docker enforces no network,
             # read-only root, bounded CPU/RAM/PIDs, and a disposable unprivileged user.
             converter = shutil.which('libreoffice') if os.getenv('FORMATREADY_ISOLATED') == '1' else None

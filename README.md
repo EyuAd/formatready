@@ -156,3 +156,9 @@ The implementation uses the [Django deployment guidance](https://docs.djangoproj
 ## Template library
 
 The library includes 30 general-purpose templates with Word starters, abbreviated filled examples and matching PDF previews. Version 1.1 adds editable institution cover pages and linked Word contents pages to every catalog download. Run `python manage.py seed_catalog` after migrations. See [template-library.md](docs/template-library.md) for maintenance and asset regeneration.
+
+## Personal templates
+
+Signed-in users can create up to 20 private templates at `/my-templates/`, including archived entries. Start from scratch or customize a public library entry. Save institution/cover defaults, a normalized PNG/JPEG logo, page size, body typography, spacing, margins, chapter breaks, cover fields and contents settings. Each template offers a Word starter and integrates with uploads. Edits preserve existing order snapshots.
+
+Logos are limited to 2 MB and 16 megapixels on input, decoded with Pillow, stripped of metadata and normalized to a PNG up to 384 pixels and 96 KB. Authenticated owner-only endpoints serve logos and starters with private/no-store caching. Personal entries are excluded from the public library. Saved templates persist separately from document expiry; document deletion removes the logo/defaults from that order snapshot. Migration 0005 must run before deploying this code against an existing database.

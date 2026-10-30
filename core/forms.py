@@ -14,9 +14,9 @@ class UploadForm(forms.Form):
     template = forms.ModelChoiceField(queryset=AcademicTemplate.objects.none(), empty_label=None, label='Formatting template')
     document = forms.FileField(required=False, label='Word document')
     submission_key = forms.UUIDField(widget=forms.HiddenInput)
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['template'].queryset = AcademicTemplate.objects.filter(review_status='reviewed')
+        self.fields['template'].queryset = AcademicTemplate.available_to(user)
         self.fields['document'].widget.attrs.update(accept='.docx', id='document-input')
 
 class CoverForm(forms.Form):

@@ -1,0 +1,7 @@
+{% if field.name == 'optional_cover_fields' %}
+<fieldset class="builder-options"><legend>{{ field.label }}</legend>{{ field }}{{ field.errors }}</fieldset>
+{% elif field.field.widget.input_type == 'checkbox' %}
+<div class="builder-check"><label>{{ field }} <span>{{ field.label }}</span></label>{{ field.errors }}</div>
+{% else %}
+<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span aria-label="required">*</span>{% endif %}</label>{{ field }}{{ field.errors }}</div>
+{% endif %}

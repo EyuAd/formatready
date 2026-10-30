@@ -1,4 +1,5 @@
 import uuid
+from copy import deepcopy
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -8,6 +9,9 @@ def guideline_path(instance, filename):
     return f'guidelines/{uuid.uuid4().hex}.bin'
 
 class AcademicTemplate(models.Model):
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.CASCADE, related_name='personal_templates')
+    cover_defaults = models.JSONField(default=dict, blank=True)
+    logo_png = models.TextField(blank=True, editable=False)
     name = models.CharField(max_length=140)
     institution = models.CharField(max_length=160, blank=True)
     department = models.CharField(max_length=160, blank=True)
@@ -24,20 +28,28 @@ class AcademicTemplate(models.Model):
     rules = models.JSONField(default=sample_rules, validators=[validate_rules])
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
-        constraints = [models.UniqueConstraint(fields=['name','institution','department','version'], name='unique_template_version')]
+        constraints = [
+            models.UniqueConstraint(fields=['name','institution','department','version'], condition=models.Q(owner__isnull=True), name='unique_public_template_version'),
+            models.UniqueConstraint(fields=['owner','name'], condition=models.Q(owner__isnull=False), name='unique_personal_template_name'),
+        ]
     def clean(self):
         validate_rules(self.rules)
+        if self.owner_id and (self.is_sample or self.is_general or self.catalog_key):
+            raise ValidationError('Personal templates cannot be catalog or demonstration templates.')
         if self.source_guideline and self.source_guideline.size > 20 * 1024 * 1024:
             raise ValidationError('Source guidelines must be no larger than 20 MB.')
         if self.is_general and (self.institution or self.is_sample):
             raise ValidationError('General-purpose templates cannot claim an institution or be demonstration templates.')
-        if self.review_status == 'reviewed' and not (self.is_sample or self.is_general) and (not self.source_guideline or not self.institution):
+        if self.review_status == 'reviewed' and not (self.owner_id or self.is_sample or self.is_general) and (not self.source_guideline or not self.institution):
             raise ValidationError('Reviewed institutional templates need an institution and an attached source guideline.')
     def snapshot(self):
-        return {'name': self.name, 'institution': self.institution, 'department': self.department,
-                'version': self.version, 'is_sample': self.is_sample, 'is_general': self.is_general, 'rules': self.rules, 'document_types': self.document_types}
+        return deepcopy({'name': self.name, 'institution': self.institution, 'department': self.department,
+                'version': self.version, 'is_sample': self.is_sample, 'is_general': self.is_general, 'rules': self.rules,
+                'document_types': self.document_types, 'cover_defaults': self.cover_defaults, 'logo_png': self.logo_png})
     @property
     def label(self):
+        if self.owner_id:
+            return 'Personal template — check your department’s requirements.'
         if self.is_sample:
             return 'Demonstration template — not university approved.'
         if self.is_general:
@@ -47,6 +59,12 @@ class AcademicTemplate(models.Model):
     def catalog_assets(self):
         from .catalog import assets_for
         return assets_for(self)
+    @classmethod
+    def available_to(cls, user):
+        visible = models.Q(owner__isnull=True)
+        if user is not None and user.is_authenticated:
+            visible |= models.Q(owner=user)
+        return cls.objects.filter(visible, review_status='reviewed')
     def __str__(self):
         return f'{self.name} · v{self.version}'
 

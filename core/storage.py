@@ -85,6 +85,10 @@ class PrivateBlobStorage(Storage):
 
 def erase_order(order):
     from .models import Order
+    # Personal cover defaults and logos are copied into an order for reproducibility.
+    # They must leave with the document when its files/details are erased.
+    snapshot = {key: value for key, value in order.template_snapshot.items() if key not in ('cover_defaults', 'logo_png')}
     Order.objects.filter(pk=order.pk).update(status='deleted', lease_token=None, original_path='',
-        cover_data={}, heading_map={}, inspection={}, result={}, original_name='Deleted document', review_note='')
+        cover_data={}, heading_map={}, inspection={}, result={}, original_name='Deleted document', review_note='',
+        template_snapshot=snapshot)
     delete_order_files(order)

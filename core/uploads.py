@@ -24,7 +24,7 @@ def prepare(request):
         key = uuid.UUID(data['submission_key'])
         size = int(data['size'])
         name = Path(data['name'].replace('\\', '/')).name[:180]
-        template = AcademicTemplate.objects.get(pk=data['template'], review_status='reviewed')
+        template = AcademicTemplate.available_to(request.user).get(pk=data['template'])
         if not name.lower().endswith('.docx') or not 100 <= size <= settings.MAX_UPLOAD_BYTES:
             raise ValueError
     except (ValueError, TypeError, KeyError, AcademicTemplate.DoesNotExist):
@@ -71,7 +71,7 @@ def finish(request):
         if len(content) != intent.size or content[:4] != b'PK\x03\x04':
             return JsonResponse({'error': 'This file is not a valid DOCX upload.'}, status=400)
         template = AcademicTemplate.objects.get(pk=intent.template_id)
-        if template.review_status != 'reviewed':
+        if template.review_status != 'reviewed' or (template.owner_id is not None and template.owner_id != request.user.pk):
             return JsonResponse({'error': 'This template is no longer available.'}, status=409)
         pilot = PilotSettings.current()
         order_id = uuid.uuid4()

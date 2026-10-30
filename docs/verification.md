@@ -81,3 +81,11 @@ These limits are deliberately visible in the app or operations documentation. Th
 - Regenerated the 30 PDF previews and proportional cover thumbnails. Each preview contains three pages, with all body headings listed in the contents. The regeneration script rejects a different page count until the contents cache is reviewed.
 - All 39 Django tests pass, including catalog asset structure, institution fields, required institution validation, internal contents links and an upgrade that preserves administrator edits and disabled status. Historical order snapshots are unchanged. Migration checks and Git whitespace checks pass.
 - Native Microsoft Word pagination remains unverified; Word fields can be refreshed using Update Field, then Update entire table.
+
+## Personal template builder — 31 October 2026
+
+- Added private templates with institution/cover defaults, PNG/JPEG logos, configurable body/page settings, chapter breaks and cover/contents controls. Public-library cloning and owner-only Word starters use the same document formatter as orders.
+- The full 48-test Django suite passed. After adding snapshot erasure, all 12 relevant personal-template, retention and deletion-race tests passed. Strict TypeScript compilation and both file-grant tests passed. Migration and system checks passed.
+- Rendered an actual synthetic personal starter with the standard renderer in the isolated LibreOffice/Poppler environment. Retrieved the exact emitted PDF, rasterized it with PDFium and inspected all three pages. Confirmed transparent logo proportions, black headings, separate cover/contents and one compact body page.
+- Personal Word starters contain a real TOC field with update instructions. Refresh the entire table in Word after editing; the builder preview is approximate. Native Word pagination remains unverified.
+- Saved template settings/logos persist independently from order expiry. Erasing an order clears its copied cover defaults/logo while retaining the reusable template. Owner-only image/download endpoints and upload selection are covered by access tests.
