@@ -24,15 +24,25 @@ class Client:
         self.base = base.rstrip('/')
         self.oidc = oidc
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()), NoRedirect())
-    def request(self, path, data=None, json_body=False, csrf=None):
+    def request(self, path, data=None, json_body=False, csrf=None, files=None):
         quiet = path.endswith('/status/')
         if not quiet:
             print('Request', 'POST' if data is not None else 'GET', path.split('?')[0], flush=True)
         headers = {}
         if self.oidc:
             headers['x-vercel-trusted-oidc-idp-token'] = self.oidc
-        if data is not None:
-            data = (json.dumps(data) if json_body else urllib.parse.urlencode(data)).encode()
+        if files:
+            boundary = 'FormatReadyQA' + secrets.token_hex(16)
+            chunks = []
+            for key, value in data.items():
+                for item in value if isinstance(value, list) else [value]:
+                    chunks.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n{item}\r\n'.encode())
+            for key, (filename, mime, content) in files.items():
+                chunks.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"; filename="{filename}"\r\nContent-Type: {mime}\r\n\r\n'.encode() + content + b'\r\n')
+            data = b''.join(chunks) + f'--{boundary}--\r\n'.encode()
+            headers['Content-Type'] = 'multipart/form-data; boundary=' + boundary
+        elif data is not None:
+            data = (json.dumps(data) if json_body else urllib.parse.urlencode(data, doseq=True)).encode()
             headers['Content-Type'] = 'application/json' if json_body else 'application/x-www-form-urlencoded'
         if csrf:
             headers['X-CSRFToken'] = csrf
@@ -59,6 +69,7 @@ def main():
     parser.add_argument('--url',required=True)
     parser.add_argument('--production',action='store_true')
     parser.add_argument('--large',action='store_true')
+    parser.add_argument('--personal',action='store_true',help='Exercise a private template with a synthetic institution logo')
     parser.add_argument('--template-name',help='Exact template name to exercise instead of the first available template')
     args=parser.parse_args()
     oidc=None if args.production else dotenv_values(ROOT/'.env.vercel.local').get('VERCEL_OIDC_TOKEN')
@@ -68,6 +79,34 @@ def main():
     status,_,_=client.form('/accounts/signup/',{'username':username,'email':username+'@example.invalid','password1':password,'password2':password})
     assert status==302,('signup',status)
     print('Signup and session passed:',username,flush=True)
+    if args.personal:
+        import io
+        import zipfile
+        from PIL import Image
+        logo = io.BytesIO(); Image.new('RGBA', (120,60), '#173a65').save(logo, format='PNG')
+        page = client.page('/my-templates/new/')
+        csrf = re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"',page).group(1)
+        values = {'csrfmiddlewaretoken':csrf, 'name':'Acceptance personal template', 'institution':'Example Institute QA',
+            'faculty':'Example School', 'department':'Example Department', 'programme':'Example Programme',
+            'student_name':'Synthetic Student', 'student_id':'QA/001', 'supervisor':'Example Supervisor',
+            'page_size':'A4', 'font':'Arial', 'font_size':11, 'line_spacing':1.5, 'alignment':'both',
+            'margin_top':2.5, 'margin_bottom':2.5, 'margin_left':3, 'margin_right':2.5,
+            'first_line':0.5, 'paragraph_spacing':6, 'cover_enabled':'on', 'toc_enabled':'on',
+            'optional_cover_fields':['faculty','department','programme','student_id','supervisor','submission_date']}
+        status,_,body = client.request('/my-templates/new/', values, files={'logo':('synthetic-logo.png','image/png',logo.getvalue())})
+        assert status==302, ('personal save',status)
+        page = client.page('/my-templates/')
+        personal_id = re.search(r'/my-templates/(\d+)/edit/', page).group(1)
+        status,headers,body = client.request(f'/my-templates/{personal_id}/logo/')
+        assert status==200 and body.startswith(b'\x89PNG') and headers['Cache-Control']=='private, no-store'
+        assert Client(args.url,oidc).request(f'/my-templates/{personal_id}/logo/')[0]==302
+        assert 'Acceptance personal template' not in client.page('/templates/')
+        status,_,body = client.request(f'/my-templates/{personal_id}/starter/')
+        assert status==200
+        with zipfile.ZipFile(io.BytesIO(body)) as z:
+            assert 'word/media/formatready-logo-1.png' in z.namelist()
+        args.template_name = 'Acceptance personal template'
+        print('Private template, logo and Word starter passed',flush=True)
     html=client.page('/documents/new/')
     csrf=re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"',html).group(1)
     key=re.search(r'name="submission_key" value="([^"]+)"',html).group(1)
@@ -142,6 +181,10 @@ def main():
             with urllib.request.urlopen(headers['Location'],timeout=120) as response:
                 data=response.read()
             assert data.startswith(b'PK\x03\x04' if kind=='docx' else b'%PDF-')
+            if args.personal and kind=='docx':
+                with zipfile.ZipFile(io.BytesIO(data)) as z:
+                    assert 'word/media/formatready-logo-1.png' in z.namelist()
+                    assert b'Example Institute QA' in z.read('word/document.xml')
             print(kind,'download passed:',len(data),'bytes; sha256',hashlib.sha256(data).hexdigest(),flush=True)
         assert client.form(order_path+'delete/',{'confirm':'yes'})[0]==302
         assert client.request(order_path+'download/original/')[0]==404
