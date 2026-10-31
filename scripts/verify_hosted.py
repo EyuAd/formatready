@@ -132,7 +132,13 @@ def main():
         order_path=json.loads(body)['redirect']
         print('Direct private upload passed:',len(content),'bytes',flush=True)
     else:
-        status,headers,_=client.request('/documents/new/',{'csrfmiddlewaretoken':csrf,'submission_key':key,'template':template,'sample':'1'})
+        submission = {'csrfmiddlewaretoken':csrf,'submission_key':key,'template':template,'sample':'1'}
+        try:
+            status,headers,_=client.request('/documents/new/',submission)
+        except TimeoutError:
+            # The upload may have finished after a slow network response; reuse its
+            # idempotency key so this retry cannot create a second order.
+            status,headers,_=client.request('/documents/new/',submission)
         assert status==302,('sample',status)
         order_path=headers['Location']
     order_id=order_path.split('/')[2]
