@@ -335,6 +335,9 @@ def format_document(source, output, rules, heading_map, cover, logo=b''):
             value = cover.get(key, '').strip()
             if value:
                 cover_nodes.append(text_paragraph(value, 20 if key == 'title' else 12, key == 'title', True))
+        if rules['cover'].get('layout') == 'left':
+            for node in cover_nodes:
+                prop(ppr(node), 'jc', val='left')
         if cover_nodes and rules['toc']:
             p = el('p'); run = el('r'); run.append(el('br', type='page')); p.append(run); cover_nodes.append(p)
     has_toc = any('TOC ' in x for x in root.xpath('//w:instrText/text() | //w:fldSimple/@w:instr', namespaces=NS))

@@ -56,7 +56,7 @@ def template_builder(request, pk=None):
     sections = [
         ('Institution and identity', 'Save the details you use most often. You can change them for each document.', ['name', 'institution', 'faculty', 'department', 'programme', 'student_name', 'student_id', 'supervisor', 'document_title']),
         ('Page and typography', 'Choose the formatting your department requires.', ['page_size', 'font', 'font_size', 'line_spacing', 'alignment', 'margin_top', 'margin_bottom', 'margin_left', 'margin_right', 'first_line', 'paragraph_spacing', 'chapter_breaks']),
-        ('Cover and contents', 'Institution, document title and student name are included on every enabled cover.', ['cover_enabled', 'toc_enabled', 'optional_cover_fields']),
+        ('Cover and contents', 'Institution, document title and student name are included on every enabled cover.', ['cover_layout', 'cover_enabled', 'toc_enabled', 'optional_cover_fields']),
     ]
     return render(request, 'template_builder.html', {'form': form, 'template': template,
         'sections': [{'title': title, 'description': description, 'fields': [form[name] for name in names]} for title, description, names in sections],

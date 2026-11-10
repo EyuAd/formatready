@@ -218,8 +218,47 @@ if (templateBuilder) {
   const input = (name: string): HTMLInputElement | HTMLSelectElement | null => builder.querySelector(`[name="${name}"]`);
   const checked = (name: string): boolean => (input(name) as HTMLInputElement | null)?.checked || false;
   const optional = (name: string): boolean => Boolean(builder.querySelector<HTMLInputElement>(`[name="optional_cover_fields"][value="${name}"]`)?.checked);
+  const presetValues: Record<string, Record<string, string | boolean>> = {
+    research: {font: 'Times New Roman', font_size: '12', line_spacing: '1.5', alignment: 'both', first_line: '1', paragraph_spacing: '6', chapter_breaks: false},
+    report: {font: 'Arial', font_size: '11', line_spacing: '1.15', alignment: 'left', first_line: '0', paragraph_spacing: '8', chapter_breaks: false},
+    thesis: {font: 'Times New Roman', font_size: '12', line_spacing: '2', alignment: 'both', first_line: '1', paragraph_spacing: '0', chapter_breaks: true}
+  };
+  let previousPreset: Record<string, string | boolean> | null = null;
+  const presetStatus = builder.querySelector<HTMLElement>('[data-preset-status]');
+  const undoPreset = builder.querySelector<HTMLButtonElement>('[data-preset-undo]');
+  function applyValues(values: Record<string, string | boolean>): void {
+    Object.entries(values).forEach(([name, value]) => {
+      const field = input(name);
+      if (!field) return;
+      if (typeof value === 'boolean' && field instanceof HTMLInputElement) field.checked = value;
+      else field.value = String(value);
+    });
+    updateCover();
+  }
+  builder.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach(button => button.addEventListener('click', () => {
+    const values = presetValues[button.dataset.preset || ''];
+    if (!values) return;
+    previousPreset = {};
+    Object.keys(values).forEach(name => {
+      const field = input(name);
+      if (field) previousPreset![name] = field instanceof HTMLInputElement && field.type === 'checkbox' ? field.checked : field.value;
+    });
+    applyValues(values);
+    if (undoPreset) undoPreset.hidden = false;
+    if (presetStatus) presetStatus.textContent = `${button.querySelector('strong')?.textContent} applied. All settings remain editable.`;
+  }));
+  undoPreset?.addEventListener('click', () => {
+    if (previousPreset) applyValues(previousPreset);
+    previousPreset = null; undoPreset.hidden = true;
+    if (presetStatus) presetStatus.textContent = 'Your previous formatting settings are restored.';
+  });
+  builder.querySelectorAll<HTMLElement>('[data-presets], [data-builder-checklist]').forEach(element => { element.hidden = false; });
   function updateCover(): void {
     const enabled = checked('cover_enabled');
+    if (paper) paper.classList.toggle('cover-left', input('cover_layout')?.value === 'left');
+    const summary = builder.querySelector<HTMLElement>('[data-builder-summary]');
+    if (summary) summary.textContent = `${input('page_size')?.value} · ${input('font')?.value} ${input('font_size')?.value} pt · ${input('line_spacing')?.value} spacing`;
+    builder.querySelectorAll<HTMLElement>('[data-ready]').forEach(item => { item.classList.toggle('is-ready', Boolean(input(item.dataset.ready || '')?.value.trim())); });
     if (paper) {
       paper.hidden = !enabled;
       paper.style.fontFamily = input('font')?.value || 'Times New Roman';

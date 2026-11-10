@@ -59,6 +59,7 @@ class TemplateBuilderForm(forms.Form):
     margin_right = forms.FloatField(min_value=0.5, max_value=6, initial=2.5, label='Right margin (cm)')
     first_line = forms.FloatField(min_value=0, max_value=2, initial=1, label='First-line indent (cm)')
     paragraph_spacing = forms.FloatField(min_value=0, max_value=24, initial=6, label='Space after paragraphs (pt)')
+    cover_layout = forms.ChoiceField(required=False, choices=[('center', 'Classic centered'), ('left', 'Modern left aligned')], initial='center', label='Cover layout')
     cover_enabled = forms.BooleanField(required=False, initial=True, label='Include a cover page')
     toc_enabled = forms.BooleanField(required=False, initial=True, label='Include a table of contents')
     optional_cover_fields = forms.MultipleChoiceField(required=False,
@@ -75,7 +76,7 @@ class TemplateBuilderForm(forms.Form):
                 page_size=rules['page']['size'], font=rules['body']['font'], font_size=rules['body']['size_pt'],
                 line_spacing=rules['body']['line_spacing'], alignment=rules['body']['alignment'],
                 first_line=rules['body']['first_line_cm'], paragraph_spacing=rules['body']['space_after_pt'],
-                cover_enabled=rules['cover']['enabled'], toc_enabled=rules['toc'],
+                cover_layout=rules['cover'].get('layout', 'center'), cover_enabled=rules['cover']['enabled'], toc_enabled=rules['toc'],
                 chapter_breaks=rules['headings']['1'].get('page_break_before', False),
                 optional_cover_fields=[key for key in rules['cover']['fields'] if key not in REQUIRED_COVER])
             initial.update({f'margin_{edge}': value for edge, value in rules['page']['margins_cm'].items()})
@@ -97,7 +98,7 @@ class TemplateBuilderForm(forms.Form):
         rules['body'].update(font=data['font'], size_pt=data['font_size'], line_spacing=data['line_spacing'],
             alignment=data['alignment'], first_line_cm=data['first_line'], space_after_pt=data['paragraph_spacing'])
         selected = REQUIRED_COVER + data['optional_cover_fields']
-        rules['cover'] = {'enabled': data['cover_enabled'], 'required_fields': REQUIRED_COVER,
+        rules['cover'] = {'layout': data['cover_layout'] or 'center', 'enabled': data['cover_enabled'], 'required_fields': REQUIRED_COVER,
                          'fields': [key for key in FIELD_ORDER if key in selected]}
         rules['toc'] = data['toc_enabled']
         rules['headings']['1']['page_break_before'] = data['chapter_breaks']

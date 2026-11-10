@@ -74,7 +74,7 @@ class PersonalTemplateTests(TestCase):
         return AcademicTemplate.objects.get(owner=self.owner, name=data['name'])
 
     def test_create_and_starter_embed_logo_and_saved_cover(self):
-        template = self.create(owner=self.other.pk, is_general='on', catalog_key='lab-report')
+        template = self.create(owner=self.other.pk, is_general='on', catalog_key='lab-report', cover_layout='left')
         self.assertEqual(template.owner, self.owner)
         self.assertFalse(template.is_general)
         self.assertIsNone(template.catalog_key)
@@ -90,6 +90,7 @@ class PersonalTemplateTests(TestCase):
             self.assertFalse(inspect(starter)['blocked'])
         self.assertEqual(parts['word/media/formatready-logo-1.png'], base64.b64decode(template.logo_png))
         document = xml(parts['word/document.xml'])
+        self.assertEqual(document.xpath('string(/w:document/w:body/w:p[1]/w:pPr/w:jc/@w:val)', namespaces=NS), 'left')
         text = ' '.join(document.xpath('//w:t/text()', namespaces=NS))
         for value in ('Example University', 'School of Technology', 'Alex Student', 'Library study', 'Table of contents'):
             self.assertIn(value, text)
