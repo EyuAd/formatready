@@ -69,3 +69,21 @@ class WorkspaceTests(TestCase):
         self.assertEqual(response.status_code,200)
         self.assertTrue(response.context['form'].errors)
 
+
+    def test_overview_counts_and_expiry_are_owner_scoped(self):
+        Order.objects.filter(pk=self.order.pk).update(status='headings', expires_at=timezone.now()+timedelta(days=1))
+        Order.objects.filter(pk=self.secret.pk).update(status='headings', expires_at=timezone.now()+timedelta(days=1))
+        response=self.client.get(reverse('overview'))
+        self.assertEqual(response.context['workspace']['attention'],1)
+        self.assertEqual(list(response.context['workspace']['expiring']),[Order.objects.get(pk=self.order.pk)])
+        self.assertNotContains(response,self.secret.original_name)
+
+    def test_start_guide_only_recommends_public_reviewed_templates(self):
+        public=AcademicTemplate.objects.create(name='Public research',catalog_key='research-paper',review_status='reviewed',is_general=True)
+        self.client.logout()
+        response=self.client.get(reverse('start_guide'),{'purpose':'research'})
+        self.assertEqual(list(response.context['suggestions']),[public])
+        self.assertContains(response,'Preview &amp; examples')
+        public.review_status='disabled'; public.save()
+        self.assertEqual(len(self.client.get(reverse('start_guide'),{'purpose':'research'}).context['suggestions']),0)
+        self.assertIsNone(self.client.get(reverse('start_guide'),{'purpose':'unknown'}).context['selected'])

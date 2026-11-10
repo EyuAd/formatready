@@ -159,6 +159,14 @@ def document_library(request, overview=False):
     orders = Order.objects.filter(user=request.user).exclude(status='deleted')
     continuation = orders.filter(status='headings', expires_at__gt=timezone.now()).first()
     total = orders.count()
+    active = orders.filter(expires_at__gt=timezone.now())
+    workspace = {
+        'attention': active.filter(status__in=['headings', 'failed', 'manual_review']).count(),
+        'downloads': active.filter(status='ready', payment_status='paid').count(),
+        'processing': active.filter(status__in=['queued', 'processing']).count(),
+        'expiring': active.filter(expires_at__lte=timezone.now()+timedelta(days=3)).order_by('expires_at')[:3],
+        'templates': AcademicTemplate.objects.filter(owner=request.user, review_status='reviewed').order_by('-updated_at')[:3],
+    } if overview else {}
     query = request.GET.get('q', '').strip()[:180]
     status = request.GET.get('status', '')
     if query:
@@ -172,7 +180,7 @@ def document_library(request, overview=False):
     sort = request.GET.get('sort', 'updated')
     orders = orders.order_by({'name':'original_name', 'oldest':'created_at'}.get(sort, '-updated_at'))
     return render(request, 'documents.html', {'orders':orders[:100], 'overview':overview,
-        'continuation':continuation, 'total':total, 'query':query, 'filter_status':status, 'sort':sort})
+        'workspace':workspace, 'continuation':continuation, 'total':total, 'query':query, 'filter_status':status, 'sort':sort})
 
 @login_required
 def overview(request):
@@ -430,3 +438,17 @@ def retention(request):
         return HttpResponse(status=403)
     call_command('purge_documents', stdout=io.StringIO())
     return JsonResponse({'ok': True})
+
+
+def start_guide(request):
+    choices = [
+        ('research', 'Research and papers', 'Build a clear argument around evidence.', ['research-paper', 'literature-review', 'case-study']),
+        ('thesis', 'Thesis and dissertation', 'Plan chapters for a substantial research project.', ['undergraduate-thesis', 'masters-dissertation', 'doctoral-dissertation']),
+        ('project', 'Projects and reports', 'Explain what you built, tested or learned.', ['capstone-project', 'engineering-design', 'internship-report']),
+        ('proposal', 'Proposals', 'Set out your question, approach and intended work.', ['research-proposal', 'project-proposal']),
+    ]
+    selected = next((choice for choice in choices if choice[0] == request.GET.get('purpose')), None)
+    suggestions = AcademicTemplate.objects.none()
+    if selected:
+        suggestions = AcademicTemplate.objects.filter(owner__isnull=True, review_status='reviewed', catalog_key__in=selected[3])
+    return render(request, 'start_guide.html', {'choices':choices, 'selected':selected, 'suggestions':suggestions})

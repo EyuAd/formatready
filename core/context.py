@@ -4,7 +4,7 @@ from django.urls import reverse
 def site_context(request):
     route = request.resolver_match.url_name if request.resolver_match else ''
     staff_mode = request.path.startswith('/staff/')
-    items = [('Overview', 'home', 'overview'), ('My documents', 'file', 'documents'),
+    items = [('Find my starting point', 'template', 'start_guide'), ('Overview', 'home', 'overview'), ('My documents', 'file', 'documents'),
              ('Templates', 'template', 'templates'), ('My templates', 'template', 'personal_templates'), ('Help', 'help', 'help'), ('Account', 'user', 'account')]
     if staff_mode:
         items = [('Overview', 'home', 'staff_dashboard'), ('Documents', 'file', 'staff_documents'),

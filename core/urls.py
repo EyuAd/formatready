@@ -2,6 +2,7 @@ from django.urls import path
 from django.contrib.auth.views import LogoutView
 from . import views, uploads, personal_templates
 urlpatterns = [
+    path('start/', views.start_guide, name='start_guide'),
     path('my-templates/', personal_templates.personal_templates, name='personal_templates'),
     path('my-templates/new/', personal_templates.template_builder, name='template_create'),
     path('my-templates/<int:pk>/edit/', personal_templates.template_builder, name='template_edit'),
