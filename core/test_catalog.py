@@ -43,6 +43,8 @@ class CatalogAssetTests(SimpleTestCase):
                     self.assertIn('[Institution name]' if kind == 'starter' else 'Example Institute of Higher Learning', text)
                     for label in ('Programme:', 'Registration number:', 'Supervisor:', 'Submission date:'):
                         self.assertIn(label, text)
+                    self.assertIn('EDITABLE STARTER' if kind == 'starter' else 'ILLUSTRATIVE EXAMPLE', text)
+                    self.assertIn('How to use this starter' if kind == 'starter' else 'About this example', text)
                     self.assertIn('Table of contents', text)
                     self.assertTrue(any('TOC ' in instruction for instruction in doc.xpath('//w:instrText/text()', namespaces=NS)))
                     self.assertEqual(len(doc.xpath('//w:hyperlink[@w:anchor]', namespaces=NS)), len(entry['sections']) + int(kind == 'starter' or not entry.get('omit_source_note')))
