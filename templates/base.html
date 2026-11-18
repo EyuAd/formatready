@@ -1,6 +1,73 @@
 {% load static display %}<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}FormatReady · Academic document workspace{% endblock %}</title><link rel="icon" href="{% static 'icons/figma-file.svg' %}"><link rel="stylesheet" href="{% static 'figma.css' %}"><link rel="stylesheet" href="{% static 'app.css' %}"><script src="{% static 'app.js' %}" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a><div class="app-shell {% if not user.is_authenticated %}public-shell{% endif %}">
-{% if user.is_authenticated %}<aside class="sidebar" id="workspace-nav" aria-label="Workspace navigation"><a class="brand" href="{% url 'overview' %}"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>FormatReady</a><button class="mobile-close" type="button" data-nav-close aria-label="Close navigation">{% icon 'close' %}</button><div class="workspace-label">{% if staff_mode %}ADMINISTRATION{% else %}STUDENT WORKSPACE{% endif %}</div><nav>{% for item in navigation %}<a class="nav-item {% if item.active %}active{% endif %}" href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{% icon item.icon %}<span>{{ item.label }}</span></a>{% endfor %}</nav><div class="sidebar-foot"><a class="profile" href="{% url 'account' %}"><span class="avatar">{{ user|initials }}</span><span class="profile-copy"><strong>{{ user.get_full_name|default:user.username }}</strong><small>{% if staff_mode %}Operations administrator{% else %}Your document workspace{% endif %}</small></span>{% icon 'more' %}</a></div></aside><button class="scrim" type="button" data-nav-close aria-label="Close navigation" hidden></button>{% endif %}
-<div class="app-main"><header class="topbar">{% if user.is_authenticated %}<button class="mobile-menu" type="button" data-nav-open aria-label="Open navigation" aria-controls="workspace-nav" aria-expanded="false">{% icon 'menu' %}</button><div class="top-actions"><a class="icon-button" href="{% url 'help' %}" aria-label="Help">{% icon 'help' %}</a><a class="avatar compact" href="{% url 'account' %}" aria-label="Your account">{{ user|initials }}</a></div>{% else %}<a class="brand public-brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>FormatReady</a><nav class="public-nav"><a href="{% url 'templates' %}">Templates</a><a href="{% url 'login' %}">Sign in</a><a class="btn btn-primary" href="{% url 'signup' %}">Get started</a></nav>{% endif %}</header>
-{% if messages %}<div class="messages" role="status">{% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}<main id="main">{% block content %}{% endblock %}</main>{% if not user.is_authenticated %}<footer class="site-footer"><span>Made for your next submission.</span><a href="{% url 'privacy' %}">Privacy & retention</a><a href="{% url 'help' %}">Help</a></footer>{% endif %}</div></div></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FormatReady · Academic document workspace{% endblock %}</title>
+  <link rel="icon" href="{% static 'icons/figma-file.svg' %}">
+  <link rel="stylesheet" href="{% static 'figma.css' %}">
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+  <script src="{% static 'app.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app-shell {% if user.is_authenticated %}workspace-shell{% else %}public-shell{% endif %}">
+    {% if user.is_authenticated %}
+      <aside class="sidebar" id="workspace-nav" aria-label="Workspace sidebar">
+        <div class="sidebar-header">
+          <a class="brand" href="{% url 'overview' %}">
+            <span class="brand-mark">{% icon 'file' %}</span>FormatReady
+          </a>
+          <button class="mobile-close" type="button" data-nav-close aria-label="Close navigation">{% icon 'close' %}</button>
+        </div>
+        <div class="sidebar-body">
+          <nav aria-label="Workspace navigation">
+            {% for item in navigation %}
+              {% ifchanged item.section %}
+                {% if item.section %}<p class="nav-section-label">{{ item.section }}</p>{% endif %}
+              {% endifchanged %}
+              <a class="nav-item" href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>
+                {% icon item.icon %}<span>{{ item.label }}</span>
+              </a>
+            {% endfor %}
+          </nav>
+        </div>
+        <div class="sidebar-foot">
+          <a class="nav-item" href="{% url 'help' %}"{% if help_active %} aria-current="page"{% endif %}>
+            {% icon 'help' %}<span>Help</span>
+          </a>
+          <a class="profile" href="{% url 'account' %}"{% if account_active %} aria-current="page"{% endif %}>
+            <span class="avatar" aria-hidden="true">{{ user|initials }}</span>
+            <span class="profile-copy">
+              <strong>{{ user.get_full_name|default:user.username }}</strong>
+              <small>Account settings</small>
+            </span>
+            {% icon 'chevron' %}
+          </a>
+        </div>
+      </aside>
+      <button class="scrim" type="button" data-nav-close aria-label="Close navigation" tabindex="-1" hidden></button>
+    {% endif %}
+    <div class="app-main">
+      {% if user.is_authenticated %}
+        <header class="topbar workspace-topbar">
+          <button class="mobile-menu" type="button" data-nav-open aria-label="Open navigation" aria-controls="workspace-nav" aria-expanded="false">{% icon 'menu' %}</button>
+          <a class="brand" href="{% url 'overview' %}">FormatReady</a>
+        </header>
+      {% else %}
+        <header class="topbar">
+          <a class="brand public-brand" href="{% url 'home' %}"><span class="brand-mark">{% icon 'file' %}</span>FormatReady</a>
+          <nav class="public-nav">
+            <a href="{% url 'templates' %}">Templates</a>
+            <a href="{% url 'login' %}">Sign in</a>
+            <a class="btn btn-primary" href="{% url 'signup' %}">Get started</a>
+          </nav>
+        </header>
+      {% endif %}
+      {% if messages %}<div class="messages" role="status">{% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+      <main id="main">{% block content %}{% endblock %}</main>
+      {% if not user.is_authenticated %}<footer class="site-footer"><span>Made for your next submission.</span><a href="{% url 'privacy' %}">Privacy &amp; retention</a><a href="{% url 'help' %}">Help</a></footer>{% endif %}
+    </div>
+  </div>
+</body>
+</html>
